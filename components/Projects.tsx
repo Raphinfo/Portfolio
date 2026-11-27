@@ -1,113 +1,264 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 
+type Category = "ALL" | "WEB" | "AI" | "SYSTEMS";
+
+type Project = {
+  name: string;
+  category: Exclude<Category, "ALL">;
+  badge: string;
+  description: string;
+  highlights: string[];
+  technologies: string[];
+  links: { label: string; url: string; primary?: boolean }[];
+};
+
+const PROJECTS: Project[] = [
+  {
+    name: "Québec Facture",
+    category: "WEB",
+    badge: "Projet phare · En ligne (Démo)",
+    description:
+      "Application SaaS de facturation complète adaptée au Québec : clients, soumissions, factures PDF générées côté serveur, calcul exact TPS/TVQ, Virement Interac, rapports fiscaux et export CSV.",
+    highlights: [
+      "Émission atomique en PostgreSQL (qf_issue_invoice) testée contre 8 requêtes concurrentes Docker",
+      "Webhooks Stripe idempotents, sessions hachées SHA-256, protection CSRF par origine",
+      "22 tests unitaires, tests DB PostgreSQL 17 et CI GitHub Actions automatisée",
+    ],
+    technologies: [
+      "Next.js 16",
+      "TypeScript",
+      "PostgreSQL (Neon)",
+      "Prisma",
+      "Stripe",
+      "Resend",
+      "pdf-lib",
+    ],
+    links: [
+      {
+        label: "Démo en ligne ↗",
+        url: "https://quebecfacture.com",
+        primary: true,
+      },
+      {
+        label: "Code GitHub",
+        url: "https://github.com/Raphinfo/quebec-facture",
+      },
+    ],
+  },
+  {
+    name: "NeuroDuel IA",
+    category: "AI",
+    badge: "Intelligence Artificielle · Java & PyTorch",
+    description:
+      "Jeu de combat 2D temps réel (120 FPS) doté d’une IA autonome hybride entraînée par imitation (Behavioral Cloning) et apprentissage par renforcement (PPO).",
+    highlights: [
+      "120 000 transitions d’expert + 65 000 pas PPO sur 51 features normalisées et 12 actions discrètes",
+      "Correction du reward hacking en environnement d’entraînement",
+      "Inférence neuronale pure en Java 21 sans aucune dépendance Python à l’exécution",
+    ],
+    technologies: [
+      "Java 21",
+      "Python",
+      "PyTorch",
+      "Gymnasium",
+      "Stable-Baselines3 (PPO)",
+      "Java2D",
+    ],
+    links: [],
+  },
+  {
+    name: "Sécurité VPS & Honeypot OpenCanary",
+    category: "SYSTEMS",
+    badge: "Cybersécurité & Linux",
+    description:
+      "Durcissement complet d’un serveur VPS Linux : surveillance réseau, sauvegardes automatisées et déploiement d’un pot de miel (honeypot) OpenCanary pour détecter les tentatives d’intrusion.",
+    highlights: [
+      "Configuration pare-feu, journalisation et alertes d’intrusion",
+      "Déploiement et supervision de services leurres OpenCanary",
+    ],
+    technologies: ["Linux", "VPS", "OpenCanary", "Sécurité", "Bash"],
+    links: [
+      {
+        label: "Code GitHub",
+        url: "https://github.com/Raphinfo/Projet-Securite-TP1-Rapahel-2026",
+        primary: true,
+      },
+    ],
+  },
+  {
+    name: "ElectraHub",
+    category: "WEB",
+    badge: "Application Web · Docker",
+    description:
+      "Plateforme web modulaire en PHP et SQL conteneurisée avec Docker, incluant authentification, gestion documentaire, internationalisation (FR/EN) et sauvegarde automatisée de base de données.",
+    highlights: [
+      "Architecture MVC structurée (accesseurs, actions, configuration, locales)",
+      "Environnement reproductible via Dockerfile et Docker Compose",
+    ],
+    technologies: ["PHP", "MySQL", "Docker", "JavaScript", "i18n"],
+    links: [],
+  },
+  {
+    name: "Hub Étudiant TI",
+    category: "SYSTEMS",
+    badge: "Application Mobile",
+    description:
+      "Application mobile React Native / Expo permettant aux étudiants d’organiser leurs cours, travaux, examens et objectifs avec persistance locale hors ligne.",
+    highlights: [
+      "Interface mobile fluide avec TypeScript et stockage local AsyncStorage",
+    ],
+    technologies: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
+    links: [
+      {
+        label: "Code GitHub",
+        url: "https://github.com/Raphinfo/hub-etudiant-ti",
+        primary: true,
+      },
+    ],
+  },
+  {
+    name: "Mirador",
+    category: "AI",
+    badge: "Logiciel Desktop · JavaFX",
+    description:
+      "Application bureautique orientée objet développée en JavaFX, restructurée et nettoyée lors d’une passe complète de revue de code.",
+    highlights: [
+      "Architecture modulaire JavaFX et séparation claire des responsabilités",
+    ],
+    technologies: ["Java", "JavaFX", "POO"],
+    links: [
+      {
+        label: "Code GitHub",
+        url: "https://github.com/Raphinfo/MiradorCorrige",
+        primary: true,
+      },
+    ],
+  },
+];
+
+const FILTERS: { id: Category; label: string }[] = [
+  { id: "ALL", label: "Tous les projets" },
+  { id: "WEB", label: "Web & SaaS" },
+  { id: "AI", label: "IA & Logiciel" },
+  { id: "SYSTEMS", label: "Mobile & Sécurité" },
+];
+
 export default function Projects() {
+  const [filter, setFilter] = useState<Category>("ALL");
+  const visible =
+    filter === "ALL"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === filter);
+
   return (
-    <section id="projects" className="px-8 py-20 border-t border-gray-800">
-      <h2 className="text-4xl font-bold text-center mb-12">
-        Projets
-      </h2>
-
-      <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-
-        <motion.div
-          whileHover={{ y: -10 }}
-          className="border border-gray-800 rounded-2xl p-6 hover:border-white transition"
-        >
-          <h3 className="text-2xl font-bold mb-4">
-            Portfolio Website
-          </h3>
-
-          <p className="text-gray-400 mb-6">
-            Portfolio moderne développé avec Next.js
-            et TailwindCSS.
+    <section id="projects" className="px-6 py-20 border-t border-slate-800/80">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+            RÉALISATIONS
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
+            Projets sélectionnés
+          </h2>
+          <p className="text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+            Applications web complètes, systèmes d’intelligence artificielle et
+            projets d’infrastructure réalisés au Québec.
           </p>
-
-          <div className="flex gap-3 flex-wrap mb-6">
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              Next.js
-            </span>
-
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              TailwindCSS
-            </span>
-
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              TypeScript
-            </span>
-          </div>
-        
-
-          <button className="bg-white text-black px-5 py-2 rounded-xl font-semibold hover:scale-105 transition">
-            Voir le projet
-          </button>
-        </motion.div>
-         <div className="border border-gray-800 rounded-2xl p-6 hover:border-white transition">
-          <h3 className="text-2xl font-bold mb-4">
-            Hub Étudiant TI
-          </h3>
-
-          <p className="text-gray-400 mb-6">
-            Application mobile développée avec React Native et Expo
-            permettant de gérer les cours, travaux, examens et objectifs.
-          </p>
-
-          <div className="flex gap-3 flex-wrap mb-6">
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              React Native
-            </span>
-
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              Expo
-            </span>
-
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              TypeScript
-            </span>
-          </div>
-
-          <a
-            href="https://github.com/Raphinfo/hub-etudiant-ti"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-white text-black px-5 py-2 rounded-xl font-semibold hover:scale-105 transition"
-          >
-            Voir le code
-          </a>
         </div>
 
-        <motion.div
-          whileHover={{ y: -10 }}
-          className="border border-gray-800 rounded-2xl p-6 hover:border-white transition"
+        <div
+          className="flex flex-wrap justify-center gap-2 mb-12"
+          role="group"
+          aria-label="Filtrer les projets"
         >
-          <h3 className="text-2xl font-bold mb-4">
-            Projet à venir
-          </h3>
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setFilter(f.id)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition cursor-pointer ${
+                filter === f.id
+                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
+                  : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 hover:text-white"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
 
-          <p className="text-gray-400 mb-6">
-            Un futur projet full stack sera ajouté ici.
-          </p>
+        <div className="grid md:grid-cols-2 gap-6">
+          {visible.map((project) => (
+            <motion.article
+              key={project.name}
+              layout
+              whileHover={{ y: -4 }}
+              className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-6 hover:border-blue-500/50 transition"
+            >
+              <div>
+                <span className="inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300 mb-3">
+                  {project.badge}
+                </span>
 
-          <div className="flex gap-3 flex-wrap mb-6">
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              React
-            </span>
+                <h3 className="text-2xl font-bold text-white mb-3">
+                  {project.name}
+                </h3>
 
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              Node.js
-            </span>
+                <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                  {project.description}
+                </p>
 
-            <span className="border border-gray-700 px-3 py-1 rounded-full text-sm">
-              PostgreSQL
-            </span>
-          </div>
+                <ul className="space-y-1.5 text-xs text-slate-400 mb-5">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="text-emerald-400">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-          <button className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition">
-            Bientôt
-          </button>
-        </motion.div>
+                <div className="flex gap-2 flex-wrap mb-6">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-slate-700/80 bg-slate-950/60 px-2.5 py-1 text-xs text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
+              <div className="flex gap-3 flex-wrap pt-4 border-t border-slate-800/80">
+                {project.links.length > 0 ? (
+                  project.links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                        link.primary
+                          ? "bg-blue-600 text-white hover:bg-blue-500"
+                          : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  ))
+                ) : (
+                  <span className="text-xs text-slate-400">
+                    Projet académique privé — démonstration et code disponibles
+                    en entrevue.
+                  </span>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

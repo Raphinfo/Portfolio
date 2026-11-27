@@ -2,57 +2,90 @@
 
 import { motion } from "framer-motion";
 
+const stacks = [
+  {
+    title: "Frontend & Mobile",
+    accent: "border-blue-500/30",
+    items: [
+      "Next.js 16 (App Router)",
+      "React 19 & TypeScript",
+      "Tailwind CSS",
+      "React Native & Expo",
+      "HTML5 / CSS3 / JavaScript",
+    ],
+  },
+  {
+    title: "Backend & Données",
+    accent: "border-emerald-500/30",
+    items: [
+      "Node.js & API REST",
+      "PostgreSQL (Neon) & SQL transactionnel",
+      "Prisma ORM & Migrations",
+      "PHP & MySQL",
+      "Stripe Webhooks & Resend",
+    ],
+  },
+  {
+    title: "IA & Génie logiciel",
+    accent: "border-indigo-500/30",
+    items: [
+      "Java 21 & JavaFX",
+      "Python & PyTorch",
+      "Gymnasium & PPO (RL)",
+      "Behavioral Cloning",
+      "Tests unitaires & intégration",
+    ],
+  },
+  {
+    title: "Infra, DevOps & Sécurité",
+    accent: "border-amber-500/30",
+    items: [
+      "Linux (Ubuntu) & Apache",
+      "Docker & Docker Compose",
+      "GitHub Actions (CI)",
+      "OpenCanary Honeypot & GPG",
+      "Conformité Loi 25 & CSRF",
+    ],
+  },
+];
+
 export default function Technologies() {
   return (
-    <section className="px-8 py-20 border-t border-gray-800">
-      <h2 className="text-4xl font-bold text-center mb-12">
-        Technologies
-      </h2>
+    <section
+      id="technologies"
+      className="px-6 py-20 border-t border-slate-800/80 bg-[#080d1a]"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+            STACK TECHNIQUE
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
+            Compétences &amp; Technologies
+          </h2>
+        </div>
 
-      <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="border border-gray-800 rounded-2xl p-6 hover:border-white transition"
-        >
-          <h3 className="text-2xl font-semibold mb-4">
-            Frontend
-          </h3>
-
-          <p className="text-gray-400">
-            React, Next.js, TailwindCSS,
-            TypeScript
-          </p>
-        </motion.div>
-
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="border border-gray-800 rounded-2xl p-6 hover:border-white transition"
-        >
-          <h3 className="text-2xl font-semibold mb-4">
-            Backend
-          </h3>
-
-          <p className="text-gray-400">
-            Node.js, Express,
-            API REST
-          </p>
-        </motion.div>
-
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="border border-gray-800 rounded-2xl p-6 hover:border-white transition"
-        >
-          <h3 className="text-2xl font-semibold mb-4">
-            Outils
-          </h3>
-
-          <p className="text-gray-400">
-            Git, GitHub, Linux,
-            VS Code
-          </p>
-        </motion.div>
-
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stacks.map((group) => (
+            <motion.div
+              key={group.title}
+              whileHover={{ y: -4 }}
+              className={`rounded-2xl border ${group.accent} bg-slate-900/70 p-6 transition`}
+            >
+              <h3 className="text-lg font-bold text-white mb-4">
+                {group.title}
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-300">
+                {group.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -4,54 +4,88 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 80 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
-      className="flex flex-col items-center justify-center text-center px-6 py-32"
-    >
-      <motion.h1
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="text-6xl font-bold mb-4"
-      >
-        Raphael Deuken
-      </motion.h1>
-
-      <motion.h2
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="text-2xl text-gray-400 mb-6"
-      >
-        Étudiant en techniques informatiques
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7 }}
-        className="max-w-2xl text-gray-500 mb-8"
-      >
-        Je développe des solutions modernes,
-        performantes et centrées sur l’expérience utilisateur.
-      </motion.p>
+    <section className="relative overflow-hidden px-6 pt-24 pb-20 md:pt-32 md:pb-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-96 max-w-3xl rounded-full bg-blue-600/15 blur-3xl"
+      />
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="flex gap-4"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative max-w-4xl mx-auto text-center"
       >
-        <button className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:scale-105 transition">
-          Voir mes projets
-        </button>
+        <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 mb-6">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          Disponible pour un stage ou emploi TI · Québec
+        </span>
 
-        <button className="border border-white px-6 py-3 rounded-xl hover:bg-white hover:text-black transition">
-          Contact
-        </button>
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-5 leading-tight">
+          Raphael Pougoum Deuken
+        </h1>
+
+        <h2 className="text-xl sm:text-2xl font-medium text-blue-300 mb-6">
+          Développeur Full-Stack, Systèmes &amp; Intelligence Artificielle
+        </h2>
+
+        <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
+          Étudiant en 3ᵉ année en Techniques de l’informatique au Cégep de
+          Matane. Je conçois des applications web fiables (Next.js, PostgreSQL,
+          Stripe), des architectures Linux/Docker sécurisées et des modèles
+          d’IA en Python et Java.
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-4 mb-14">
+          <a
+            href="#projects"
+            className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500 transition"
+          >
+            Voir mes projets ↓
+          </a>
+          <a
+            href="https://quebecfacture.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border border-slate-700 bg-slate-900/90 px-6 py-3 text-sm font-semibold text-slate-100 hover:border-blue-400 transition"
+          >
+            Démo Québec Facture ↗
+          </a>
+          <a
+            href="#contact"
+            className="rounded-xl border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-200 hover:bg-slate-800 transition"
+          >
+            Me contacter
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-400">
+              Web &amp; SaaS
+            </p>
+            <p className="mt-1 text-sm text-slate-200 font-medium">
+              Next.js 16 · TypeScript · PostgreSQL
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              IA &amp; Logiciel
+            </p>
+            <p className="mt-1 text-sm text-slate-200 font-medium">
+              Java 21 · Python · PyTorch PPO
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+              Systèmes &amp; Sécurité
+            </p>
+            <p className="mt-1 text-sm text-slate-200 font-medium">
+              Linux · Docker · CI/CD &amp; Tests
+            </p>
+          </div>
+        </div>
       </motion.div>
-    </motion.section>
+    </section>
   );
 }
