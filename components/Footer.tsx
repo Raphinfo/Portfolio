@@ -19,10 +19,10 @@ export default function Footer() {
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           <a
-            href="mailto:deukenrapho@yahoo.com"
+            href="mailto:pougoumraphael@gmail.com"
             className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition"
           >
-            deukenrapho@yahoo.com
+            pougoumraphael@gmail.com
           </a>
           <a
             href="https://github.com/Raphinfo"
