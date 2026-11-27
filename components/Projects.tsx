@@ -91,15 +91,40 @@ const PROJECTS: Project[] = [
   {
     name: "ElectraHub",
     category: "WEB",
-    badge: "Application Web · Docker",
+    badge: "Web Transactionnel · En ligne (Démo)",
     description:
-      "Plateforme web modulaire en PHP et SQL conteneurisée avec Docker, incluant authentification, gestion documentaire, internationalisation (FR/EN) et sauvegarde automatisée de base de données.",
+      "Site e-commerce transactionnel bilingue (FR/EN) pour composants électroniques, microcontrôleurs et matériel réseau : catalogue, fiches détaillées, tunnel de commande et tableau de bord membre.",
     highlights: [
-      "Architecture MVC structurée (accesseurs, actions, configuration, locales)",
-      "Environnement reproductible via Dockerfile et Docker Compose",
+      "Architecture MVC en PHP/MySQL avec gestion de compte et tunnel de commande en 4 étapes",
+      "Interface bilingue FR/EN et environnement conteneurisé avec Docker",
     ],
     technologies: ["PHP", "MySQL", "Docker", "JavaScript", "i18n"],
-    links: [],
+    links: [
+      {
+        label: "Démo en ligne ↗",
+        url: "https://demo.electrahub.lol/fr/",
+        primary: true,
+      },
+    ],
+  },
+  {
+    name: "SportPulse",
+    category: "WEB",
+    badge: "Web AJAX & PHP · En ligne (Démo)",
+    description:
+      "Portail d'actualité sportive dynamique développé avec PHP et requêtes asynchrones AJAX : recherche instantanée, filtres par sport, gestion de favoris, notation par étoiles, commentaires et blog.",
+    highlights: [
+      "Interactions temps réel sans rechargement de page via JavaScript / AJAX",
+      "Modules complets : recherche en direct, favoris, votes et écran d'alertes",
+    ],
+    technologies: ["PHP", "JavaScript", "AJAX", "CSS3", "MySQL"],
+    links: [
+      {
+        label: "Démo en ligne ↗",
+        url: "https://lab.rpd-labs.com/sport/",
+        primary: true,
+      },
+    ],
   },
   {
     name: "Hub Étudiant TI",

@@ -7,7 +7,7 @@ const stacks = [
     title: "Développement Web",
     accent: "border-blue-500/30",
     items: [
-      "HTML5 / CSS3 / JavaScript",
+      "HTML5 / CSS3 / JavaScript (AJAX)",
       "React, Next.js & TypeScript",
       "Tailwind CSS",
       "PHP & MySQL",
