@@ -18,22 +18,23 @@ export default function Hero() {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 mb-6">
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
-          Disponible pour un stage ou emploi TI · Québec
+          Disponible pour un stage ou poste junior · Québec
         </span>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-5 leading-tight">
           Raphael Pougoum Deuken
         </h1>
 
-        <h2 className="text-xl sm:text-2xl font-medium text-blue-300 mb-6">
-          Développeur Full-Stack, Systèmes &amp; Intelligence Artificielle
+        <h2 className="text-lg sm:text-2xl font-medium text-blue-300 mb-6">
+          Développeur Web &amp; Jeux Junior · Soutien TI · Technicien
+          informatique
         </h2>
 
         <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
-          Étudiant en 3ᵉ année en Techniques de l’informatique au Cégep de
-          Matane. Je conçois des applications web fiables (Next.js, PostgreSQL,
-          Stripe), des architectures Linux/Docker sécurisées et des modèles
-          d’IA en Python et Java.
+          Étudiant de 3ᵉ année en Techniques de l’informatique au Cégep de
+          Matane. Polyvalent, curieux et persévérant, j’apprends en bâtissant des
+          projets concrets : sites web, jeux 2D en Java, applications mobiles et
+          administration de serveurs Linux.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-14">
@@ -62,26 +63,26 @@ export default function Hero() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
           <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-400">
-              Web &amp; SaaS
+              Développement Web
             </p>
             <p className="mt-1 text-sm text-slate-200 font-medium">
-              Next.js 16 · TypeScript · PostgreSQL
+              HTML/CSS · React · Next.js · PHP
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              IA &amp; Logiciel
+              Jeux &amp; Logiciel
             </p>
             <p className="mt-1 text-sm text-slate-200 font-medium">
-              Java 21 · Python · PyTorch PPO
+              Java 21 · JavaFX · Python
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Systèmes &amp; Sécurité
+              Soutien TI &amp; Systèmes
             </p>
             <p className="mt-1 text-sm text-slate-200 font-medium">
-              Linux · Docker · CI/CD &amp; Tests
+              Linux · Docker · Réseau · Git
             </p>
           </div>
         </div>

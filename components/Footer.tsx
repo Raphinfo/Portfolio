@@ -13,7 +13,8 @@ export default function Footer() {
         </h2>
         <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
           Basé au Québec (Matane), disponible en présentiel ou en télétravail
-          pour un stage ou un poste de développeur Full-Stack / Logiciel / IA.
+          pour un stage ou un poste junior : développeur web, développeur de
+          jeux, soutien TI ou technicien informatique.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">

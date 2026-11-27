@@ -141,9 +141,9 @@ const PROJECTS: Project[] = [
 
 const FILTERS: { id: Category; label: string }[] = [
   { id: "ALL", label: "Tous les projets" },
-  { id: "WEB", label: "Web & SaaS" },
-  { id: "AI", label: "IA & Logiciel" },
-  { id: "SYSTEMS", label: "Mobile & Sécurité" },
+  { id: "WEB", label: "Web & Applications" },
+  { id: "AI", label: "Jeux & Logiciel" },
+  { id: "SYSTEMS", label: "Mobile & Systèmes TI" },
 ];
 
 export default function Projects() {
@@ -164,8 +164,8 @@ export default function Projects() {
             Projets sélectionnés
           </h2>
           <p className="text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
-            Applications web complètes, systèmes d’intelligence artificielle et
-            projets d’infrastructure réalisés au Québec.
+            Projets scolaires et personnels réalisés au Québec : applications
+            web, jeu 2D en Java, application mobile et administration Linux.
           </p>
         </div>
 

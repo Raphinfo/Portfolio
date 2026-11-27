@@ -13,9 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Raphael Pougoum Deuken — Développeur Full-Stack, IA & Systèmes",
+  title:
+    "Raphael Pougoum Deuken — Stagiaire TI · Développeur Web, Jeux & Soutien TI",
   description:
-    "Portfolio de Raphael Pougoum Deuken, étudiant de 3e année en informatique au Québec. Projets Full-Stack (Next.js, PostgreSQL, Stripe), IA (PyTorch, Java 21), Docker et sécurité.",
+    "Portfolio de Raphael Pougoum Deuken, étudiant de 3e année en Techniques de l'informatique au Cégep de Matane. À la recherche d'un stage ou poste junior : développeur web, jeux, soutien TI et technicien informatique.",
 };
 
 export default function RootLayout({

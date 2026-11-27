@@ -4,47 +4,47 @@ import { motion } from "framer-motion";
 
 const stacks = [
   {
-    title: "Frontend & Mobile",
+    title: "Développement Web",
     accent: "border-blue-500/30",
     items: [
-      "Next.js 16 (App Router)",
-      "React 19 & TypeScript",
-      "Tailwind CSS",
-      "React Native & Expo",
       "HTML5 / CSS3 / JavaScript",
-    ],
-  },
-  {
-    title: "Backend & Données",
-    accent: "border-emerald-500/30",
-    items: [
-      "Node.js & API REST",
-      "PostgreSQL (Neon) & SQL transactionnel",
-      "Prisma ORM & Migrations",
+      "React, Next.js & TypeScript",
+      "Tailwind CSS",
       "PHP & MySQL",
-      "Stripe Webhooks & Resend",
+      "API REST & intégration Stripe",
     ],
   },
   {
-    title: "IA & Génie logiciel",
+    title: "Jeux, Mobile & Logiciel",
     accent: "border-indigo-500/30",
     items: [
       "Java 21 & JavaFX",
-      "Python & PyTorch",
-      "Gymnasium & PPO (RL)",
-      "Behavioral Cloning",
-      "Tests unitaires & intégration",
+      "Jeu 2D en Java2D",
+      "React Native & Expo",
+      "Python & bases d’IA (PyTorch)",
+      "Tests & débogage",
     ],
   },
   {
-    title: "Infra, DevOps & Sécurité",
+    title: "Soutien TI & Systèmes",
     accent: "border-amber-500/30",
     items: [
-      "Linux (Ubuntu) & Apache",
+      "Administration Linux (Ubuntu)",
       "Docker & Docker Compose",
-      "GitHub Actions (CI)",
-      "OpenCanary Honeypot & GPG",
-      "Conformité Loi 25 & CSRF",
+      "Serveur Apache & déploiement VPS",
+      "Pare-feu, journaux & OpenCanary",
+      "Git, GitHub & documentation",
+    ],
+  },
+  {
+    title: "Bases de données & Qualité",
+    accent: "border-emerald-500/30",
+    items: [
+      "PostgreSQL (Neon) & Prisma ORM",
+      "Modélisation SQL & sauvegardes",
+      "Authentification & protection CSRF",
+      "Tests unitaires & intégration",
+      "CI avec GitHub Actions",
     ],
   },
 ];
