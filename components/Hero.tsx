@@ -33,8 +33,8 @@ export default function Hero() {
         <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
           Étudiant de 3ᵉ année en Techniques de l’informatique au Cégep de
           Matane. Polyvalent, curieux et persévérant, j’apprends en bâtissant des
-          projets concrets : sites web, jeux 2D en Java, applications mobiles et
-          administration de serveurs Linux.
+          projets concrets : sites web, jeux 2D (Unity, Java), applications
+          mobiles et administration de serveurs Linux.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-14">
@@ -74,7 +74,7 @@ export default function Hero() {
               Jeux &amp; Logiciel
             </p>
             <p className="mt-1 text-sm text-slate-200 font-medium">
-              Java 21 · JavaFX · Python
+              Unity (C#) · Java 21 · JavaFX · Python
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
