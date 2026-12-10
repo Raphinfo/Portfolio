@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samourai : La Voie du Katana</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #060913; font-family: system-ui, -apple-system, sans-serif; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #060913; }
+    #loader-overlay {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: radial-gradient(circle at center, #13182e 0%, #060913 75%);
+      color: #f8fafc; z-index: 10; transition: opacity 0.35s ease;
+    }
+    #loader-title { font-size: 22px; font-weight: 800; letter-spacing: 0.08em; color: #facc15; text-align: center; }
+    #loader-sub { font-size: 13px; color: #94a3b8; }
+    #bar-wrap { width: min(380px, 80vw); height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+    #bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #dc2626, #f59e0b); transition: width 0.15s linear; }
+  </style>
+</head>
+<body>
+  <div id="loader-overlay">
+    <div id="loader-title">SAMOURAI : LA VOIE DU KATANA</div>
+    <div id="bar-wrap"><div id="bar-fill"></div></div>
+    <div id="loader-sub">Chargement du jeu WebGL... <span id="pct">0%</span></div>
+  </div>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <script src="Build/samourai.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const overlay = document.querySelector("#loader-overlay");
+    const fill = document.querySelector("#bar-fill");
+    const pct = document.querySelector("#pct");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/samourai.data.unityweb",
+      frameworkUrl: "Build/samourai.framework.js.unityweb",
+      codeUrl: "Build/samourai.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Raphael Pougoum",
+      productName: "Samourai - La Voie du Katana",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, (progress) => {
+      const p = Math.round(progress * 100);
+      fill.style.width = p + "%";
+      pct.textContent = p + "%";
+    }).then(() => {
+      overlay.style.opacity = "0";
+      setTimeout(() => overlay.remove(), 380);
+      canvas.focus();
+    }).catch((err) => {
+      document.querySelector("#loader-sub").textContent = "Erreur de chargement WebGL : " + err;
+    });
+  </script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 type Category = "ALL" | "WEB" | "AI" | "SYSTEMS";
@@ -12,7 +13,7 @@ type Project = {
   description: string;
   highlights: string[];
   technologies: string[];
-  links: { label: string; url: string; primary?: boolean }[];
+  links: { label: string; url: string; primary?: boolean; internal?: boolean }[];
 };
 
 const PROJECTS: Project[] = [
@@ -45,6 +46,34 @@ const PROJECTS: Project[] = [
       {
         label: "Code GitHub",
         url: "https://github.com/Raphinfo/quebec-facture",
+      },
+    ],
+  },
+  {
+    name: "Samouraï : La Voie du Katana",
+    category: "AI",
+    badge: "Jeu Unity 2D · Jouable en ligne (WebGL)",
+    description:
+      "Jeu d'action-plateforme 2D complet en pixel-art japonais développé avec Unity 6 et C# : cinématique d'histoire en 4 actes, 4 guerriers jouables, 3 chapitres (15 stages), 6 classes d'ennemis et 3 Boss uniques.",
+    highlights: [
+      "Combat nerveux : combo katana 3 coups, parade parfaite, dash invincible et renvoi de projectiles",
+      "Tilemap 2D, éclairage URP 2D, animateur de spritesheets 128×128 et bande-son japonaise dynamique",
+      "Compilé en WebGL pour jouer directement dans le navigateur depuis le portfolio",
+    ],
+    technologies: [
+      "Unity 6",
+      "C#",
+      "Tilemap 2D",
+      "URP 2D",
+      "WebGL",
+      "Spritesheets",
+    ],
+    links: [
+      {
+        label: "Jouer dans le navigateur ▶",
+        url: "/jeux/samourai",
+        primary: true,
+        internal: true,
       },
     ],
   },
@@ -259,21 +288,35 @@ export default function Projects() {
 
               <div className="flex gap-3 flex-wrap pt-4 border-t border-slate-800/80">
                 {project.links.length > 0 ? (
-                  project.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                        link.primary
-                          ? "bg-blue-600 text-white hover:bg-blue-500"
-                          : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  ))
+                  project.links.map((link) =>
+                    link.internal ? (
+                      <Link
+                        key={link.label}
+                        href={link.url}
+                        className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                          link.primary
+                            ? "bg-blue-600 text-white hover:bg-blue-500"
+                            : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                          link.primary
+                            ? "bg-blue-600 text-white hover:bg-blue-500"
+                            : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    )
+                  )
                 ) : (
                   <span className="text-xs text-slate-400">
                     Projet académique privé — démonstration et code disponibles
