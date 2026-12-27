@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 
-export default function PCForgePlayer() {
+export default function OrdiBenchPlayer() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -37,7 +37,7 @@ export default function PCForgePlayer() {
               ← Retour au portfolio
             </Link>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              PCForge Studio — Simulateur 3D &amp; Atelier Technicien PC
+              OrdiBench Studio — Simulateur 3D &amp; Atelier Technicien PC
             </h1>
             <p className="text-sm text-slate-400 mt-1">
               React 18 · TypeScript · Three.js / React Three Fiber · Zustand ·
@@ -54,7 +54,7 @@ export default function PCForgePlayer() {
               Recharger
             </button>
             <a
-              href="/apps/pcforge-studio/index.html"
+              href="/apps/ordibench-studio/index.html"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary rounded-xl border-cyan-400/40 px-4 py-2 text-sm text-cyan-200"
@@ -78,8 +78,8 @@ export default function PCForgePlayer() {
         >
           <iframe
             key={reloadKey}
-            src="/apps/pcforge-studio/index.html"
-            title="PCForge Studio — Simulateur 3D de montage et diagnostic PC"
+            src="/apps/ordibench-studio/index.html"
+            title="OrdiBench Studio — Simulateur 3D de montage et diagnostic PC"
             className="w-full h-full border-0"
             allow="autoplay; fullscreen; clipboard-write"
             allowFullScreen
@@ -178,7 +178,7 @@ export default function PCForgePlayer() {
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-800">
+            <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/[0.08]">
               {[
                 "React 18",
                 "TypeScript",
@@ -190,7 +190,7 @@ export default function PCForgePlayer() {
               ].map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-slate-700/80 bg-slate-950/60 px-2.5 py-1 text-xs text-slate-300"
+                  className="rounded-lg border border-white/[0.08] bg-slate-950/65 px-2.5 py-1 text-xs font-mono text-slate-300"
                 >
                   {tech}
                 </span>

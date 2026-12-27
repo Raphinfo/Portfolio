@@ -33,10 +33,10 @@ export default function Navbar() {
             Certifications
           </Link>
           <Link
-            href="/projets/pcforge-studio"
+            href="/projets/ordibench-studio"
             className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200 hover:border-cyan-300/60 hover:bg-cyan-400/20 transition"
           >
-            PCForge 3D
+            OrdiBench 3D
           </Link>
           <Link
             href="/jeux/samourai"

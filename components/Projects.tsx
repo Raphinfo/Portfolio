@@ -36,7 +36,7 @@ const CATEGORY_ACCENTS: Record<
 
 const PROJECTS: Project[] = [
   {
-    name: "PCForge Studio 3D",
+    name: "OrdiBench Studio",
     category: "WEB",
     badge: "Projet phare · Simulateur 3D & Atelier TI (Live)",
     description:
@@ -58,13 +58,13 @@ const PROJECTS: Project[] = [
     links: [
       {
         label: "Lancer le Studio 3D ▶",
-        url: "/projets/pcforge-studio",
+        url: "/projets/ordibench-studio",
         primary: true,
         internal: true,
       },
       {
         label: "Plein écran / PWA ↗",
-        url: "/apps/pcforge-studio/index.html",
+        url: "/apps/ordibench-studio/index.html",
       },
     ],
   },

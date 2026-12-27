@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pcforge-studio-v5';
+const CACHE_NAME = 'ordibench-studio-v1';
 const CORE_ASSETS = [
   './',
   './index.html',

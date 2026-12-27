@@ -56,10 +56,10 @@ export default function Hero() {
             Explorer mes projets ↓
           </a>
           <Link
-            href="/projets/pcforge-studio"
+            href="/projets/ordibench-studio"
             className="btn-secondary rounded-xl px-6 py-3 text-sm inline-flex items-center gap-2 border-cyan-400/35 text-cyan-200 hover:text-white"
           >
-            Tester PCForge 3D ▶
+            Tester OrdiBench Studio ▶
           </Link>
           <a
             href="https://quebecfacture.com"
