@@ -2,9 +2,9 @@
   <defs>
     <linearGradient id="diagWave" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#2ec4b6" stop-opacity="0.32"/>
-      <stop offset="55%" stop-color="#e9c46a" stop-opacity="0.38"/>
-      <stop offset="80%" stop-color="#e14d72" stop-opacity="0.28"/>
+      <stop offset="35%" stop-color="#2ec4b6" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#e9c46a" stop-opacity="0.68"/>
+      <stop offset="80%" stop-color="#e14d72" stop-opacity="0.58"/>
       <stop offset="100%" stop-color="#e14d72" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="midGlow" cx="50%" cy="50%" r="55%">
@@ -17,7 +17,7 @@
   <rect width="1920" height="1080" fill="url(#midGlow)"/>
 
   <!-- Perspective Code Wall (Left & Right subtle depth layers) -->
-  <g transform="translate(40, 120) skewY(-8)" font-family="monospace" font-size="13" opacity="0.22">
+  <g transform="translate(40, 120) skewY(-8)" font-family="monospace" font-size="14" opacity="0.62">
     <text x="0" y="0" fill="#e9c46a">CREATE OR REPLACE FUNCTION qf_issue_invoice(p_org uuid)</text>
     <text x="0" y="24" fill="#2ec4b6">RETURNS TABLE (invoice_no text, total_cad numeric) AS $$</text>
     <text x="16" y="48" fill="#d6dbe6">SELECT next_seq, subtotal * 1.14975 -- TPS 5% + TVQ 9.975%</text>
@@ -25,7 +25,7 @@
     <text x="0" y="96" fill="#2ec4b6">$$ LANGUAGE plpgsql;</text>
   </g>
 
-  <g transform="translate(1350, 620) skewY(7)" font-family="monospace" font-size="13" opacity="0.22">
+  <g transform="translate(1340, 620) skewY(7)" font-family="monospace" font-size="14" opacity="0.62">
     <text x="0" y="0" fill="#e14d72">public class NeuroDuelAgent : MonoBehaviour {</text>
     <text x="18" y="24" fill="#2ec4b6">float[] obs = new float[51]; // 120 Hz arena state</text>
     <text x="18" y="48" fill="#e9c46a">int action = PolicyNet.ArgMaxSoftmax(obs);</text>
@@ -38,7 +38,7 @@
   <path d="M-100 840 C 380 680, 760 940, 1260 680 C 1580 510, 1760 760, 2020 620" stroke="url(#diagWave)" stroke-width="1.6"/>
 
   <!-- Fine Architectural Nodes -->
-  <g opacity="0.35">
+  <g opacity="0.72">
     <circle cx="240" cy="295" r="3.5" fill="#2ec4b6"/>
     <circle cx="880" cy="215" r="4" fill="#e9c46a"/>
     <circle cx="1480" cy="405" r="3.5" fill="#e14d72"/>

@@ -47,14 +47,14 @@
   <rect width="1920" height="1080" fill="url(#glowRuby)"/>
 
   <!-- Subtle Binary / Matrix Vertical Rain Columns (left & right edges) -->
-  <g font-family="monospace" font-size="12" fill="#2ec4b6" opacity="0.16">
+  <g font-family="monospace" font-size="13" fill="#2ec4b6" opacity="0.38">
     <text x="58" y="110">01001101</text><text x="58" y="132">10110010</text><text x="58" y="154">00101110</text>
     <text x="58" y="176">11010001</text><text x="58" y="198">01101011</text><text x="58" y="220">10010110</text>
     <text x="58" y="242">01011100</text><text x="58" y="264">11100011</text><text x="58" y="286">00110101</text>
     <text x="148" y="640">10101001</text><text x="148" y="662">01100110</text><text x="148" y="684">11001010</text>
     <text x="148" y="706">00111001</text><text x="148" y="728">10011100</text><text x="148" y="750">01010111</text>
   </g>
-  <g font-family="monospace" font-size="12" fill="#e9c46a" opacity="0.14">
+  <g font-family="monospace" font-size="13" fill="#e9c46a" opacity="0.34">
     <text x="1760" y="160">11010110</text><text x="1760" y="182">00101001</text><text x="1760" y="204">10111000</text>
     <text x="1760" y="226">01001111</text><text x="1760" y="248">11100101</text><text x="1760" y="270">00011010</text>
     <text x="1690" y="680">01110010</text><text x="1690" y="702">10001101</text><text x="1690" y="724">11010011</text>
@@ -62,15 +62,15 @@
   </g>
 
   <!-- Flowing Luminous Data Waves (Adobe-style dark coding wave) -->
-  <g opacity="0.7">
-    <path d="M-80 620 C 320 420, 620 790, 980 540 C 1340 290, 1620 560, 2000 340" stroke="url(#wave1)" stroke-width="3" filter="url(#glowBlur)"/>
-    <path d="M-80 650 C 340 460, 640 810, 995 570 C 1360 320, 1640 590, 2000 380" stroke="url(#wave1)" stroke-width="1.4" opacity="0.75"/>
-    <path d="M-80 590 C 300 390, 600 760, 965 510 C 1320 260, 1600 530, 2000 310" stroke="url(#wave2)" stroke-width="1.6" opacity="0.65"/>
-    <path d="M-60 710 C 380 540, 700 840, 1080 610 C 1420 410, 1680 650, 1980 460" stroke="url(#wave2)" stroke-width="1.2" opacity="0.5"/>
+  <g opacity="0.95">
+    <path d="M-80 620 C 320 420, 620 790, 980 540 C 1340 290, 1620 560, 2000 340" stroke="url(#wave1)" stroke-width="4" filter="url(#glowBlur)"/>
+    <path d="M-80 650 C 340 460, 640 810, 995 570 C 1360 320, 1640 590, 2000 380" stroke="url(#wave1)" stroke-width="2" opacity="0.9"/>
+    <path d="M-80 590 C 300 390, 600 760, 965 510 C 1320 260, 1600 530, 2000 310" stroke="url(#wave2)" stroke-width="2.2" opacity="0.85"/>
+    <path d="M-60 710 C 380 540, 700 840, 1080 610 C 1420 410, 1680 650, 1980 460" stroke="url(#wave2)" stroke-width="1.6" opacity="0.72"/>
   </g>
 
   <!-- Circuit Board Pathways (Left & Right) -->
-  <g stroke="#2ec4b6" stroke-width="1.2" opacity="0.28">
+  <g stroke="#2ec4b6" stroke-width="1.6" opacity="0.58">
     <path d="M0 240 H160 L200 280 H310"/>
     <circle cx="310" cy="280" r="4" fill="#2ec4b6"/>
     <path d="M0 295 H110 L145 330 H240"/>
@@ -78,7 +78,7 @@
     <path d="M0 820 H190 L240 770 H360"/>
     <circle cx="360" cy="770" r="4" fill="#2ec4b6"/>
   </g>
-  <g stroke="#e9c46a" stroke-width="1.2" opacity="0.25">
+  <g stroke="#e9c46a" stroke-width="1.6" opacity="0.55">
     <path d="M1920 210 H1740 L1695 255 H1580"/>
     <circle cx="1580" cy="255" r="4" fill="#e9c46a"/>
     <path d="M1920 265 H1790 L1750 305 H1655"/>
@@ -88,8 +88,8 @@
   </g>
 
   <!-- Angled Left Developer Monitor / Code Screen Silhouette -->
-  <g transform="translate(80, 185) skewY(6)" opacity="0.58">
-    <rect x="0" y="0" width="440" height="295" rx="16" fill="url(#screenBg)" stroke="#2ec4b6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <g transform="translate(55, 165) skewY(6)" opacity="0.95">
+    <rect x="0" y="0" width="440" height="295" rx="16" fill="url(#screenBg)" stroke="#2ec4b6" stroke-opacity="0.78" stroke-width="2"/>
     <rect x="0" y="0" width="440" height="32" rx="16" fill="#1c2538" fill-opacity="0.85"/>
     <circle cx="22" cy="16" r="5" fill="#e14d72"/>
     <circle cx="40" cy="16" r="5" fill="#e9c46a"/>
@@ -110,8 +110,8 @@
   </g>
 
   <!-- Angled Right Developer Monitor / Terminal Screen Silhouette -->
-  <g transform="translate(1395, 225) skewY(-6)" opacity="0.56">
-    <rect x="0" y="0" width="445" height="295" rx="16" fill="url(#screenBg)" stroke="#e9c46a" stroke-opacity="0.48" stroke-width="1.5"/>
+  <g transform="translate(1420, 205) skewY(-6)" opacity="0.95">
+    <rect x="0" y="0" width="445" height="295" rx="16" fill="url(#screenBg)" stroke="#e9c46a" stroke-opacity="0.82" stroke-width="2"/>
     <rect x="0" y="0" width="445" height="32" rx="16" fill="#1c2538" fill-opacity="0.85"/>
     <circle cx="22" cy="16" r="5" fill="#e14d72"/>
     <circle cx="40" cy="16" r="5" fill="#e9c46a"/>
