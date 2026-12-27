@@ -25,18 +25,18 @@ export default function PCForgePlayer() {
   };
 
   return (
-    <main className="min-h-screen bg-[#060913] text-slate-100 px-4 sm:px-6 py-8">
+    <main className="min-h-screen text-slate-100 px-4 sm:px-6 py-8">
       <div className="max-w-7xl mx-auto">
         {/* Barre supérieure */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition mb-2"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 hover:text-cyan-200 transition mb-2"
             >
               ← Retour au portfolio
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
               PCForge Studio — Simulateur 3D &amp; Atelier Technicien PC
             </h1>
             <p className="text-sm text-slate-400 mt-1">
@@ -49,7 +49,7 @@ export default function PCForgePlayer() {
             <button
               type="button"
               onClick={() => setReloadKey((k) => k + 1)}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition cursor-pointer"
+              className="btn-secondary rounded-xl px-4 py-2 text-sm cursor-pointer"
             >
               Recharger
             </button>
@@ -57,14 +57,14 @@ export default function PCForgePlayer() {
               href="/apps/pcforge-studio/index.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-300 hover:bg-amber-500/20 transition"
+              className="btn-secondary rounded-xl border-cyan-400/40 px-4 py-2 text-sm text-cyan-200"
             >
               Plein onglet / Installer PWA ↗
             </a>
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500 transition shadow-md shadow-blue-600/25 cursor-pointer"
+              className="btn-primary rounded-xl px-4 py-2 text-sm cursor-pointer"
             >
               {isFullscreen ? "Quitter plein écran" : "Plein écran ⛶"}
             </button>
@@ -95,8 +95,8 @@ export default function PCForgePlayer() {
 
         {/* Fiches Fonctionnalités & Architecture */}
         <div className="grid md:grid-cols-2 gap-6 mt-8">
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-            <h2 className="text-lg font-bold text-amber-300 mb-4">
+          <section className="glass-card rounded-2xl p-6">
+            <h2 className="font-display text-lg font-bold text-cyan-300 mb-4">
               Modules Technicien &amp; Simulation 3D
             </h2>
             <ul className="space-y-2 text-sm text-slate-300">
@@ -136,9 +136,9 @@ export default function PCForgePlayer() {
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col justify-between">
+          <section className="glass-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <h2 className="text-lg font-bold text-blue-300 mb-4">
+              <h2 className="font-display text-lg font-bold text-emerald-300 mb-4">
                 Suite Atelier Pro &amp; Architecture
               </h2>
               <ul className="space-y-2 text-sm text-slate-300">

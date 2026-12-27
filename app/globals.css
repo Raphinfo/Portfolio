@@ -1,19 +1,109 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060913;
+  --background: #05070e;
   --foreground: #f1f5f9;
+  --surface: rgba(13, 18, 32, 0.72);
+  --surface-strong: rgba(15, 23, 42, 0.88);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(56, 189, 248, 0.42);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-sans-custom), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-custom), var(--font-sans-custom), sans-serif;
+  --font-mono: var(--font-mono-custom), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(99, 102, 241, 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 10% 78%, rgba(16, 185, 129, 0.08), transparent 60%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle architectural grid texture */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Premium glass bento card */
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(19, 27, 46, 0.78) 0%,
+    rgba(10, 15, 28, 0.84) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-glow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px -14px rgba(6, 182, 212, 0.18),
+    0 12px 32px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* Modern luminous primary CTA button */
+.btn-primary {
+  background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 48%, #818cf8 100%);
+  color: #040814;
+  font-weight: 700;
+  box-shadow:
+    0 8px 24px -6px rgba(56, 189, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 30px -6px rgba(56, 189, 248, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Frosted glass secondary button */
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(30, 41, 59, 0.78);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Hero gradient title */
+.text-gradient-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 45%, #38bdf8 80%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

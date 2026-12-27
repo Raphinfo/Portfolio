@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PCForgeStudioPage() {
   return (
-    <div className="min-h-screen bg-[#060913] text-white">
+    <div className="min-h-screen text-white">
       <Navbar />
       <PCForgePlayer />
     </div>

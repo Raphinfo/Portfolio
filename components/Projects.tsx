@@ -16,6 +16,24 @@ type Project = {
   links: { label: string; url: string; primary?: boolean; internal?: boolean }[];
 };
 
+const CATEGORY_ACCENTS: Record<
+  Exclude<Category, "ALL">,
+  { bar: string; badge: string }
+> = {
+  WEB: {
+    bar: "from-cyan-400 via-sky-400 to-indigo-400",
+    badge: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
+  },
+  AI: {
+    bar: "from-violet-400 via-fuchsia-400 to-pink-400",
+    badge: "border-violet-400/30 bg-violet-400/10 text-violet-200",
+  },
+  SYSTEMS: {
+    bar: "from-emerald-400 via-teal-400 to-cyan-400",
+    badge: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+  },
+};
+
 const PROJECTS: Project[] = [
   {
     name: "PCForge Studio 3D",
@@ -53,7 +71,7 @@ const PROJECTS: Project[] = [
   {
     name: "Québec Facture",
     category: "WEB",
-    badge: "Projet phare · En ligne (Démo)",
+    badge: "Projet phare · SaaS En ligne",
     description:
       "Application SaaS de facturation complète adaptée au Québec : clients, soumissions, factures PDF générées côté serveur, calcul exact TPS/TVQ, Virement Interac, rapports fiscaux et export CSV.",
     highlights: [
@@ -206,30 +224,12 @@ const PROJECTS: Project[] = [
       },
     ],
   },
-  {
-    name: "Mirador",
-    category: "AI",
-    badge: "Logiciel Desktop · JavaFX",
-    description:
-      "Application bureautique orientée objet développée en JavaFX, restructurée et nettoyée lors d’une passe complète de revue de code.",
-    highlights: [
-      "Architecture modulaire JavaFX et séparation claire des responsabilités",
-    ],
-    technologies: ["Java", "JavaFX", "POO"],
-    links: [
-      {
-        label: "Code GitHub",
-        url: "https://github.com/Raphinfo/MiradorCorrige",
-        primary: true,
-      },
-    ],
-  },
 ];
 
 const FILTERS: { id: Category; label: string }[] = [
   { id: "ALL", label: "Tous les projets" },
-  { id: "WEB", label: "Web & Applications" },
-  { id: "AI", label: "Jeux & Logiciel" },
+  { id: "WEB", label: "Web & 3D" },
+  { id: "AI", label: "Jeux & IA" },
   { id: "SYSTEMS", label: "Mobile & Systèmes TI" },
 ];
 
@@ -241,18 +241,22 @@ export default function Projects() {
       : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="px-6 py-20 border-t border-slate-800/80">
+    <section
+      id="projects"
+      className="px-6 py-20 border-t border-white/[0.06]"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-400">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-cyan-300">
             RÉALISATIONS
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mt-2">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
             Projets sélectionnés
           </h2>
-          <p className="text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
-            Projets scolaires et personnels réalisés au Québec : applications
-            web, jeu 2D en Java, application mobile et administration Linux.
+          <p className="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+            Applications interactives déployées en ligne : simulateur PC 3D,
+            SaaS de facturation, jeu Unity WebGL, IA temps réel et sécurité
+            Linux.
           </p>
         </div>
 
@@ -261,104 +265,111 @@ export default function Projects() {
           role="group"
           aria-label="Filtrer les projets"
         >
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition cursor-pointer ${
-                filter === f.id
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/25"
-                  : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 hover:text-white"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
+          <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-white/[0.08] bg-slate-950/70 p-1.5 backdrop-blur-md">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                  filter === f.id
+                    ? "btn-primary"
+                    : "text-slate-300 hover:text-white hover:bg-white/[0.05]"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {visible.map((project) => (
-            <motion.article
-              key={project.name}
-              layout
-              whileHover={{ y: -4 }}
-              className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-6 hover:border-blue-500/50 transition"
-            >
-              <div>
-                <span className="inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300 mb-3">
-                  {project.badge}
-                </span>
+          {visible.map((project) => {
+            const accent = CATEGORY_ACCENTS[project.category];
+            return (
+              <motion.article
+                key={project.name}
+                layout
+                whileHover={{ y: -4 }}
+                className="glass-card relative flex flex-col justify-between rounded-2xl p-6 overflow-hidden"
+              >
+                <div
+                  className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent.bar}`}
+                />
 
-                <h3 className="text-2xl font-bold text-white mb-3">
-                  {project.name}
-                </h3>
-
-                <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                  {project.description}
-                </p>
-
-                <ul className="space-y-1.5 text-xs text-slate-400 mb-5">
-                  {project.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="text-emerald-400">✓</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex gap-2 flex-wrap mb-6">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-slate-700/80 bg-slate-950/60 px-2.5 py-1 text-xs text-slate-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex gap-3 flex-wrap pt-4 border-t border-slate-800/80">
-                {project.links.length > 0 ? (
-                  project.links.map((link) =>
-                    link.internal ? (
-                      <Link
-                        key={link.label}
-                        href={link.url}
-                        className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                          link.primary
-                            ? "bg-blue-600 text-white hover:bg-blue-500"
-                            : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                          link.primary
-                            ? "bg-blue-600 text-white hover:bg-blue-500"
-                            : "border border-slate-700 bg-slate-800/70 text-slate-100 hover:border-slate-500"
-                        }`}
-                      >
-                        {link.label}
-                      </a>
-                    )
-                  )
-                ) : (
-                  <span className="text-xs text-slate-400">
-                    Projet académique privé — démonstration et code disponibles
-                    en entrevue.
+                <div>
+                  <span
+                    className={`inline-block rounded-full border px-3 py-1 text-[11px] font-semibold mb-3.5 ${accent.badge}`}
+                  >
+                    {project.badge}
                   </span>
-                )}
-              </div>
-            </motion.article>
-          ))}
+
+                  <h3 className="font-display text-2xl font-bold text-white mb-3">
+                    {project.name}
+                  </h3>
+
+                  <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+
+                  <ul className="space-y-1.5 text-xs text-slate-400 mb-5">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex gap-1.5 flex-wrap mb-6">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-white/[0.08] bg-slate-950/65 px-2.5 py-1 text-[11px] font-mono text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex gap-3 flex-wrap pt-4 border-t border-white/[0.08]">
+                  {project.links.length > 0 ? (
+                    project.links.map((link) =>
+                      link.internal ? (
+                        <Link
+                          key={link.label}
+                          href={link.url}
+                          className={`inline-flex items-center rounded-xl px-4 py-2 text-sm transition ${
+                            link.primary ? "btn-primary" : "btn-secondary"
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center rounded-xl px-4 py-2 text-sm transition ${
+                            link.primary ? "btn-primary" : "btn-secondary"
+                          }`}
+                        >
+                          {link.label}
+                        </a>
+                      )
+                    )
+                  ) : (
+                    <span className="text-xs text-slate-400">
+                      Projet académique privé — démonstration et code
+                      disponibles en entrevue.
+                    </span>
+                  )}
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#060913] text-slate-100">
+    <main className="min-h-screen text-slate-100 relative overflow-x-clip">
       <Navbar />
       <Hero />
       <Technologies />

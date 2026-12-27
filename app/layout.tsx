@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans-custom",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-display-custom",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-custom",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title:
-    "Raphael Pougoum Deuken — Stagiaire TI · Développeur Web, Jeux & Soutien TI",
+    "Raphael Pougoum Deuken — Développeur Web, 3D & Jeux · Soutien TI & Cisco CCNA",
   description:
-    "Portfolio de Raphael Pougoum Deuken, étudiant de 3e année en Techniques de l'informatique au Cégep de Matane. À la recherche d'un stage ou poste junior : développeur web, jeux, soutien TI et technicien informatique.",
+    "Portfolio de Raphael Pougoum Deuken, étudiant de 3e année en Techniques de l'informatique au Cégep de Matane. Projets Web & 3D, jeux Unity, certifications Cisco CCNA et soutien TI.",
 };
 
 export default function RootLayout({
@@ -27,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="fr-CA"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#060913] text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#05070e] text-slate-100 selection:bg-cyan-400/25 selection:text-cyan-200">
         {children}
       </body>
     </html>
