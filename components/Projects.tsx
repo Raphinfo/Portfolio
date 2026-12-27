@@ -209,18 +209,24 @@ const PROJECTS: Project[] = [
   {
     name: "Hub Étudiant TI",
     category: "SYSTEMS",
-    badge: "Application Mobile",
+    badge: "Application Mobile · Démo Live (Expo)",
     description:
-      "Application mobile React Native / Expo permettant aux étudiants d’organiser leurs cours, travaux, examens et objectifs avec persistance locale hors ligne.",
+      "Application mobile React Native / Expo permettant aux étudiants d’organiser leurs cours, travaux, examens et moyenne générale avec persistance locale hors ligne.",
     highlights: [
-      "Interface mobile fluide avec TypeScript et stockage local AsyncStorage",
+      "Interface mobile fluide avec Expo Router, TypeScript et stockage local AsyncStorage",
+      "Démo interactive directement testable dans le navigateur depuis le portfolio",
     ],
-    technologies: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
+    technologies: ["React Native", "Expo", "Expo Router", "TypeScript", "AsyncStorage"],
     links: [
+      {
+        label: "Ouvrir l'app (Démo) ▶",
+        url: "/projets/hub-etudiant-ti",
+        primary: true,
+        internal: true,
+      },
       {
         label: "Code GitHub",
         url: "https://github.com/Raphinfo/hub-etudiant-ti",
-        primary: true,
       },
     ],
   },
