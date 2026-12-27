@@ -61,12 +61,12 @@ body {
   text-transform: uppercase;
 }
 
-/* Subtle architectural grid texture */
+/* Ultra-subtle grid texture (barely visible, clean editorial feel) */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(233, 196, 106, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(233, 196, 106, 0.03) 1px, transparent 1px);
-  background-size: 52px 52px;
+    linear-gradient(to right, rgba(233, 196, 106, 0.014) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(233, 196, 106, 0.014) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 /* Editorial Dark Card with subtle gold border & translucent glass depth */

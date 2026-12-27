@@ -1,42 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
   <defs>
     <radialGradient id="glowGold" cx="50%" cy="30%" r="55%">
-      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="#e9c46a" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#e9c46a" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowTeal" cx="18%" cy="42%" r="42%">
-      <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0.24"/>
-      <stop offset="60%" stop-color="#2ec4b6" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2ec4b6" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowRuby" cx="84%" cy="38%" r="42%">
-      <stop offset="0%" stop-color="#e14d72" stop-opacity="0.20"/>
-      <stop offset="60%" stop-color="#e14d72" stop-opacity="0.03"/>
+      <stop offset="0%" stop-color="#e14d72" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#e14d72" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="wave1" x1="0" y1="0" x2="1920" y2="300" gradientUnits="userSpaceOnUse">
+    <linearGradient id="waveSoft" x1="0" y1="0" x2="1920" y2="260" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#2ec4b6" stop-opacity="0.55"/>
-      <stop offset="52%" stop-color="#e9c46a" stop-opacity="0.65"/>
-      <stop offset="76%" stop-color="#e14d72" stop-opacity="0.55"/>
+      <stop offset="28%" stop-color="#2ec4b6" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#e9c46a" stop-opacity="0.50"/>
+      <stop offset="76%" stop-color="#e14d72" stop-opacity="0.40"/>
       <stop offset="100%" stop-color="#e14d72" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="wave2" x1="0" y1="600" x2="1920" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#e9c46a" stop-opacity="0.35"/>
-      <stop offset="68%" stop-color="#2ec4b6" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#2ec4b6" stop-opacity="0"/>
-    </linearGradient>
     <linearGradient id="screenBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#171f30" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#0c1018" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#171f30" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c1018" stop-opacity="0.96"/>
     </linearGradient>
-    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="12"/>
-    </filter>
+    <linearGradient id="laptopBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#263147"/>
+      <stop offset="55%" stop-color="#182032"/>
+      <stop offset="100%" stop-color="#0f1522"/>
+    </linearGradient>
+    <linearGradient id="laptopScreenGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162235"/>
+      <stop offset="100%" stop-color="#0d1320"/>
+    </linearGradient>
     <filter id="glowBlur" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="softBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
     </filter>
   </defs>
 
@@ -46,96 +49,120 @@
   <rect width="1920" height="1080" fill="url(#glowTeal)"/>
   <rect width="1920" height="1080" fill="url(#glowRuby)"/>
 
-  <!-- Subtle Binary / Matrix Vertical Rain Columns (left & right edges) -->
-  <g font-family="monospace" font-size="12" fill="#2ec4b6" opacity="0.24">
-    <text x="58" y="110">01001101</text><text x="58" y="132">10110010</text><text x="58" y="154">00101110</text>
-    <text x="58" y="176">11010001</text><text x="58" y="198">01101011</text><text x="58" y="220">10010110</text>
-    <text x="58" y="242">01011100</text><text x="58" y="264">11100011</text><text x="58" y="286">00110101</text>
-    <text x="148" y="640">10101001</text><text x="148" y="662">01100110</text><text x="148" y="684">11001010</text>
-    <text x="148" y="706">00111001</text><text x="148" y="728">10011100</text><text x="148" y="750">01010111</text>
-  </g>
-  <g font-family="monospace" font-size="12" fill="#e9c46a" opacity="0.22">
-    <text x="1760" y="160">11010110</text><text x="1760" y="182">00101001</text><text x="1760" y="204">10111000</text>
-    <text x="1760" y="226">01001111</text><text x="1760" y="248">11100101</text><text x="1760" y="270">00011010</text>
-    <text x="1690" y="680">01110010</text><text x="1690" y="702">10001101</text><text x="1690" y="724">11010011</text>
-    <text x="1690" y="746">00101100</text><text x="1690" y="768">10100110</text>
+  <!-- Single Clean Flowing Wave (no criss-crossing clutter) -->
+  <g opacity="0.52">
+    <path d="M-80 620 C 380 460, 740 740, 1140 530 C 1460 360, 1700 520, 2000 390" stroke="url(#waveSoft)" stroke-width="3" filter="url(#glowBlur)"/>
+    <path d="M-80 640 C 390 480, 750 760, 1150 550 C 1470 380, 1710 540, 2000 410" stroke="url(#waveSoft)" stroke-width="1.2" opacity="0.7"/>
   </g>
 
-  <!-- Flowing Luminous Data Waves (Adobe-style dark coding wave) -->
-  <g opacity="0.78">
-    <path d="M-80 620 C 320 420, 620 790, 980 540 C 1340 290, 1620 560, 2000 340" stroke="url(#wave1)" stroke-width="4" filter="url(#glowBlur)"/>
-    <path d="M-80 650 C 340 460, 640 810, 995 570 C 1360 320, 1640 590, 2000 380" stroke="url(#wave1)" stroke-width="2" opacity="0.9"/>
-    <path d="M-80 590 C 300 390, 600 760, 965 510 C 1320 260, 1600 530, 2000 310" stroke="url(#wave2)" stroke-width="2.2" opacity="0.85"/>
-    <path d="M-60 710 C 380 540, 700 840, 1080 610 C 1420 410, 1680 650, 1980 460" stroke="url(#wave2)" stroke-width="1.6" opacity="0.72"/>
+  <!-- Subtle Binary Accent (left edge only, very calm) -->
+  <g font-family="monospace" font-size="11" fill="#2ec4b6" opacity="0.16">
+    <text x="48" y="610">01001101</text>
+    <text x="48" y="632">10110010</text>
+    <text x="48" y="654">00101110</text>
+    <text x="48" y="676">11010001</text>
+    <text x="48" y="698">01101011</text>
   </g>
 
-  <!-- Circuit Board Pathways (Left & Right) -->
-  <g stroke="#2ec4b6" stroke-width="1.4" opacity="0.42">
-    <path d="M0 240 H160 L200 280 H310"/>
-    <circle cx="310" cy="280" r="4" fill="#2ec4b6"/>
-    <path d="M0 295 H110 L145 330 H240"/>
-    <circle cx="240" cy="330" r="3.5" fill="#e9c46a"/>
-    <path d="M0 820 H190 L240 770 H360"/>
-    <circle cx="360" cy="770" r="4" fill="#2ec4b6"/>
-  </g>
-  <g stroke="#e9c46a" stroke-width="1.4" opacity="0.40">
-    <path d="M1920 210 H1740 L1695 255 H1580"/>
-    <circle cx="1580" cy="255" r="4" fill="#e9c46a"/>
-    <path d="M1920 265 H1790 L1750 305 H1655"/>
-    <circle cx="1655" cy="305" r="3.5" fill="#e14d72"/>
-    <path d="M1920 840 H1710 L1660 790 H1530"/>
-    <circle cx="1530" cy="790" r="4" fill="#e9c46a"/>
-  </g>
-
-  <!-- Angled Left Developer Monitor / Code Screen (clean, no overlap) -->
-  <g transform="translate(55, 165) skewY(6)" opacity="0.46">
-    <rect x="0" y="0" width="440" height="295" rx="16" fill="url(#screenBg)" stroke="#2ec4b6" stroke-opacity="0.6" stroke-width="1.5"/>
-    <rect x="0" y="0" width="440" height="32" rx="16" fill="#1c2538" fill-opacity="0.85"/>
-    <circle cx="22" cy="16" r="5" fill="#e14d72"/>
-    <circle cx="40" cy="16" r="5" fill="#e9c46a"/>
-    <circle cx="58" cy="16" r="5" fill="#2ec4b6"/>
-    <text x="82" y="20" font-family="monospace" font-size="11" fill="#9ba5b8">OrdiBench3D.tsx — Studio Scene</text>
-    <!-- Glowing Code Bars -->
-    <g font-family="monospace" font-size="12">
-      <text x="22" y="62" fill="#e14d72">export</text><text x="74" y="62" fill="#2ec4b6">function</text><text x="142" y="62" fill="#e9c46a">assembleRig3D</text><text x="242" y="62" fill="#d6dbe6">(parts) {</text>
-      <text x="38" y="88" fill="#8c95a8">// Verify socket, DDR5 &amp; PSU headroom</text>
-      <text x="38" y="114" fill="#2ec4b6">const</text><text x="82" y="114" fill="#f6f1e3">diag</text><text x="118" y="114" fill="#e9c46a">=</text><text x="134" y="114" fill="#5ce1d4">evaluatePost</text><text x="224" y="114" fill="#d6dbe6">(parts);</text>
-      <text x="38" y="140" fill="#2ec4b6">const</text><text x="82" y="140" fill="#f6f1e3">watt</text><text x="118" y="140" fill="#e9c46a">=</text><text x="134" y="140" fill="#5ce1d4">computeTdp</text><text x="212" y="140" fill="#d6dbe6">(parts);</text>
-      <text x="38" y="166" fill="#e14d72">if</text><text x="58" y="166" fill="#d6dbe6">(diag.canBoot &amp;&amp; watt &lt; psu) {</text>
-      <text x="56" y="192" fill="#e9c46a">renderAirflow</text><text x="156" y="192" fill="#d6dbe6">({ fps: 60, rgb: true });</text>
-      <text x="56" y="218" fill="#2ec4b6">return</text><text x="108" y="218" fill="#34d399">"POST OK · READY"</text><text x="236" y="218" fill="#d6dbe6">;</text>
-      <text x="38" y="244" fill="#d6dbe6">}</text>
-      <text x="22" y="270" fill="#d6dbe6">}</text>
+  <!-- LEFT: Single Clean Angled Code Block Window -->
+  <g transform="translate(55, 175) skewY(5)" opacity="0.40">
+    <rect x="0" y="0" width="420" height="280" rx="16" fill="url(#screenBg)" stroke="#2ec4b6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="420" height="30" rx="16" fill="#1c2538" fill-opacity="0.88"/>
+    <circle cx="20" cy="15" r="4.5" fill="#e14d72"/>
+    <circle cx="36" cy="15" r="4.5" fill="#e9c46a"/>
+    <circle cx="52" cy="15" r="4.5" fill="#2ec4b6"/>
+    <text x="74" y="19" font-family="monospace" font-size="11" fill="#9ba5b8">OrdiBench3D.tsx</text>
+    <g font-family="monospace" font-size="11.5">
+      <text x="20" y="58" fill="#e14d72">export</text><text x="70" y="58" fill="#2ec4b6">function</text><text x="136" y="58" fill="#e9c46a">assembleRig3D</text><text x="234" y="58" fill="#d6dbe6">(parts) {</text>
+      <text x="34" y="84" fill="#8c95a8">// Socket, DDR5 &amp; PSU check</text>
+      <text x="34" y="110" fill="#2ec4b6">const</text><text x="78" y="110" fill="#f6f1e3">diag</text><text x="114" y="110" fill="#e9c46a">=</text><text x="130" y="110" fill="#5ce1d4">evaluatePost</text><text x="218" y="110" fill="#d6dbe6">(parts);</text>
+      <text x="34" y="136" fill="#2ec4b6">const</text><text x="78" y="136" fill="#f6f1e3">watt</text><text x="114" y="136" fill="#e9c46a">=</text><text x="130" y="136" fill="#5ce1d4">computeTdp</text><text x="206" y="136" fill="#d6dbe6">(parts);</text>
+      <text x="34" y="162" fill="#e14d72">if</text><text x="54" y="162" fill="#d6dbe6">(diag.canBoot &amp;&amp; watt &lt; psu) {</text>
+      <text x="52" y="188" fill="#e9c46a">renderAirflow</text><text x="150" y="188" fill="#d6dbe6">({ fps: 60 });</text>
+      <text x="52" y="214" fill="#2ec4b6">return</text><text x="102" y="214" fill="#34d399">"POST OK · READY"</text><text x="228" y="214" fill="#d6dbe6">;</text>
+      <text x="34" y="240" fill="#d6dbe6">}</text>
+      <text x="20" y="262" fill="#d6dbe6">}</text>
     </g>
   </g>
 
-  <!-- Angled Right Developer Monitor / Terminal Screen (clean, no overlap) -->
-  <g transform="translate(1420, 205) skewY(-6)" opacity="0.46">
-    <rect x="0" y="0" width="445" height="295" rx="16" fill="url(#screenBg)" stroke="#e9c46a" stroke-opacity="0.65" stroke-width="1.5"/>
-    <rect x="0" y="0" width="445" height="32" rx="16" fill="#1c2538" fill-opacity="0.85"/>
-    <circle cx="22" cy="16" r="5" fill="#e14d72"/>
-    <circle cx="40" cy="16" r="5" fill="#e9c46a"/>
-    <circle cx="58" cy="16" r="5" fill="#2ec4b6"/>
-    <text x="82" y="20" font-family="monospace" font-size="11" fill="#e9c46a">cisco-ios · core-router-qc</text>
-    <g font-family="monospace" font-size="12">
-      <text x="22" y="64" fill="#2ec4b6">R1-Matane#</text><text x="106" y="64" fill="#f6f1e3">show ip ospf neighbor</text>
-      <text x="22" y="90" fill="#9ba5b8">Neighbor ID    State       Interface</text>
-      <text x="22" y="114" fill="#e9c46a">10.10.0.2      FULL/DR     Gig0/0/0</text>
-      <text x="22" y="138" fill="#e9c46a">10.10.0.3      FULL/BDR    Gig0/0/1</text>
-      <text x="22" y="172" fill="#2ec4b6">R1-Matane#</text><text x="106" y="172" fill="#f6f1e3">show vlan brief</text>
-      <text x="22" y="198" fill="#34d399">10   SERVEURS-TI    active   Fa0/1-8</text>
-      <text x="22" y="222" fill="#5ce1d4">20   ADMIN-NET      active   Fa0/9-16</text>
-      <text x="22" y="246" fill="#e14d72">99   MGMT-SECURE    active   Gig0/1</text>
-      <text x="22" y="274" fill="#2ec4b6">STATUS:</text><text x="84" y="274" fill="#34d399">0% PACKET LOSS · LATENCY 4ms</text>
+  <!-- RIGHT: Sleek Open Laptop (PC Portable Ouvert) displaying glowing studio workspace -->
+  <g transform="translate(1390, 215)" opacity="0.46">
+    <!-- Ambient Desk Glow under Laptop -->
+    <ellipse cx="230" cy="318" rx="235" ry="26" fill="#e9c46a" opacity="0.16" filter="url(#softBlur)"/>
+
+    <!-- Laptop Lid / Bezel (slightly angled perspective) -->
+    <g transform="skewY(-4)">
+      <!-- Outer aluminum lid frame -->
+      <rect x="44" y="10" width="372" height="236" rx="14" fill="#1d2638" stroke="#e9c46a" stroke-opacity="0.65" stroke-width="2"/>
+      <!-- Inner glass display -->
+      <rect x="56" y="22" width="348" height="210" rx="8" fill="url(#laptopScreenGlow)" stroke="#2ec4b6" stroke-opacity="0.35" stroke-width="1"/>
+      <!-- Webcam dot -->
+      <circle cx="230" cy="16" r="2.2" fill="#2ec4b6" opacity="0.8"/>
+
+      <!-- Screen Top Bar -->
+      <rect x="56" y="22" width="348" height="20" rx="6" fill="#111827"/>
+      <circle cx="69" cy="32" r="3" fill="#e14d72"/>
+      <circle cx="79" cy="32" r="3" fill="#e9c46a"/>
+      <circle cx="89" cy="32" r="3" fill="#2ec4b6"/>
+      <text x="106" y="35" font-family="monospace" font-size="8.5" fill="#9ba5b8">studio-workspace — zsh</text>
+
+      <!-- Left Sidebar inside Laptop Screen -->
+      <rect x="64" y="50" width="66" height="172" rx="5" fill="#0d1320" stroke="#e9c46a" stroke-opacity="0.18"/>
+      <rect x="72" y="60" width="44" height="5" rx="2" fill="#2ec4b6" opacity="0.75"/>
+      <rect x="72" y="74" width="36" height="4" rx="2" fill="#e9c46a" opacity="0.6"/>
+      <rect x="72" y="86" width="48" height="4" rx="2" fill="#9ba5b8" opacity="0.4"/>
+      <rect x="72" y="98" width="38" height="4" rx="2" fill="#9ba5b8" opacity="0.4"/>
+      <rect x="72" y="114" width="42" height="4" rx="2" fill="#e14d72" opacity="0.65"/>
+      <rect x="72" y="126" width="32" height="4" rx="2" fill="#9ba5b8" opacity="0.4"/>
+
+      <!-- Glowing Code & UI Preview inside Laptop Screen -->
+      <rect x="138" y="50" width="256" height="106" rx="6" fill="#0b101b" stroke="#2ec4b6" stroke-opacity="0.22"/>
+      <rect x="150" y="62" width="58" height="5" rx="2" fill="#e14d72" opacity="0.85"/>
+      <rect x="216" y="62" width="88" height="5" rx="2" fill="#e9c46a" opacity="0.85"/>
+      <rect x="164" y="78" width="128" height="4.5" rx="2" fill="#2ec4b6" opacity="0.78"/>
+      <rect x="164" y="92" width="96" height="4.5" rx="2" fill="#f6f1e3" opacity="0.65"/>
+      <rect x="268" y="92" width="64" height="4.5" rx="2" fill="#e9c46a" opacity="0.7"/>
+      <rect x="164" y="106" width="154" height="4.5" rx="2" fill="#2ec4b6" opacity="0.58"/>
+      <rect x="164" y="120" width="76" height="4.5" rx="2" fill="#34d399" opacity="0.85"/>
+      <rect x="150" y="136" width="42" height="4.5" rx="2" fill="#e14d72" opacity="0.75"/>
+
+      <!-- Bottom Mini Telemetry Panel inside Laptop Screen -->
+      <rect x="138" y="164" width="122" height="58" rx="6" fill="#0b101b" stroke="#e9c46a" stroke-opacity="0.25"/>
+      <text x="148" y="182" font-family="monospace" font-size="8" fill="#e9c46a">CPU · GPU · NET</text>
+      <rect x="148" y="191" width="92" height="5" rx="2.5" fill="#1f293d"/>
+      <rect x="148" y="191" width="68" height="5" rx="2.5" fill="#2ec4b6"/>
+      <rect x="148" y="203" width="92" height="5" rx="2.5" fill="#1f293d"/>
+      <rect x="148" y="203" width="80" height="5" rx="2.5" fill="#e9c46a"/>
+
+      <rect x="270" y="164" width="124" height="58" rx="6" fill="#0b101b" stroke="#2ec4b6" stroke-opacity="0.25"/>
+      <text x="280" y="182" font-family="monospace" font-size="8" fill="#5ce1d4">DEPLOY · LIVE</text>
+      <circle cx="285" cy="200" r="4" fill="#34d399"/>
+      <text x="296" y="203" font-family="monospace" font-size="8.5" fill="#f6f1e3">200 OK · 60 FPS</text>
     </g>
+
+    <!-- Laptop Hinge -->
+    <path d="M44 236 L416 210 L416 219 L44 245 Z" fill="#0d121d" stroke="#e9c46a" stroke-opacity="0.35"/>
+
+    <!-- Laptop Open Keyboard Deck (Perspective Trapezoid) -->
+    <polygon points="44,244 416,218 468,296 2,326" fill="url(#laptopBase)" stroke="#e9c46a" stroke-opacity="0.58" stroke-width="1.6"/>
+    <!-- Front metallic lip -->
+    <polygon points="2,326 468,296 462,306 8,336" fill="#121826" stroke="#2ec4b6" stroke-opacity="0.4" stroke-width="1"/>
+
+    <!-- Subtle Backlit Keyboard Rows -->
+    <g stroke="#e9c46a" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round">
+      <line x1="78" y1="256" x2="386" y2="235"/>
+      <line x1="68" y1="268" x2="398" y2="246"/>
+      <line x1="58" y1="280" x2="410" y2="257"/>
+      <line x1="50" y1="292" x2="420" y2="268"/>
+    </g>
+    <!-- Glass Trackpad -->
+    <polygon points="184,295 292,288 302,308 190,315" fill="#0e1422" stroke="#2ec4b6" stroke-opacity="0.4" stroke-width="1"/>
   </g>
 
-  <!-- Soft Bokeh Light Orbs -->
-  <g filter="url(#softBlur)" opacity="0.45">
-    <circle cx="310" cy="590" r="18" fill="#2ec4b6"/>
-    <circle cx="960" cy="520" r="22" fill="#e9c46a"/>
-    <circle cx="1590" cy="575" r="18" fill="#e14d72"/>
-    <circle cx="640" cy="760" r="14" fill="#e9c46a"/>
-    <circle cx="1310" cy="340" r="16" fill="#2ec4b6"/>
+  <!-- Soft Ambient Bokeh Orbs -->
+  <g filter="url(#softBlur)" opacity="0.28">
+    <circle cx="300" cy="600" r="16" fill="#2ec4b6"/>
+    <circle cx="960" cy="520" r="18" fill="#e9c46a"/>
+    <circle cx="1600" cy="590" r="16" fill="#e14d72"/>
   </g>
 </svg>

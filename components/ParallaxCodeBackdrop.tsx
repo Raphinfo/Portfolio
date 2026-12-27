@@ -3,54 +3,54 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 
 /**
- * Clean 2-layer GPU-accelerated Parallax Coding Backdrop.
- * - Layer 1 (slow): 2 crisp angled developer monitors (left & right), binary edge glow & data waves
- * - Layer 2 (medium): Pure luminous circuit & wave curves (zero overlapping text!)
- * - Soft center-only cushion keeps foreground portfolio text 100% legible
+ * Calm, refined 2-layer GPU-accelerated Parallax Backdrop.
+ * - Layer 1 (slow): Left code block + Right open laptop (PC portable ouvert) + soft wave
+ * - Layer 2 (medium): Gentle parallax wave & floating nodes
+ * - Balanced dimness so foreground content always leads effortlessly
  */
 export default function ParallaxCodeBackdrop() {
   const { scrollYProgress } = useScroll();
 
-  const slowY = useTransform(scrollYProgress, [0, 1], [0, -160]);
-  const midY = useTransform(scrollYProgress, [0, 1], [40, -300]);
+  const slowY = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const midY = useTransform(scrollYProgress, [0, 1], [40, -280]);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* LAYER 1: Slow deep parallax — 2 Clean Developer Code Screens & Glowing Waves */}
+      {/* LAYER 1: Slow parallax — Left Code Block + Right Open Laptop */}
       <motion.div
         style={{ y: slowY }}
-        className="absolute -inset-x-4 -top-8 h-[126vh] opacity-85 will-change-transform"
+        className="absolute -inset-x-4 -top-8 h-[126vh] opacity-65 will-change-transform"
       >
         <div
           className="h-full w-full bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/backgrounds/hero-code-monitors.svg?v=4')",
+            backgroundImage: "url('/backgrounds/hero-code-monitors.svg?v=5')",
           }}
         />
       </motion.div>
 
-      {/* LAYER 2: Medium parallax — Pure Luminous Circuit & Wave Curves (no overlapping code) */}
+      {/* LAYER 2: Medium parallax — Single Gentle Wave & Nodes */}
       <motion.div
         style={{ y: midY }}
-        className="absolute -inset-x-4 top-[22vh] h-[135vh] opacity-75 will-change-transform"
+        className="absolute -inset-x-4 top-[22vh] h-[135vh] opacity-55 will-change-transform"
       >
         <div
           className="h-full w-full bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/backgrounds/code-circuit-depth.svg?v=4')",
+            backgroundImage: "url('/backgrounds/code-circuit-depth.svg?v=5')",
           }}
         />
       </motion.div>
 
-      {/* Soft center-only readability cushion */}
+      {/* Soft readability veil (slightly dimmer overall, keeping both sides subtly visible) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 46% 60% at 50% 42%, rgba(12, 16, 24, 0.72) 0%, rgba(12, 16, 24, 0.34) 68%, rgba(12, 16, 24, 0.16) 100%)",
+            "radial-gradient(ellipse 52% 62% at 50% 42%, rgba(12, 16, 24, 0.78) 0%, rgba(12, 16, 24, 0.48) 70%, rgba(12, 16, 24, 0.34) 100%)",
         }}
       />
     </div>
