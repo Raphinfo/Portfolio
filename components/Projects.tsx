@@ -18,6 +18,39 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    name: "PCForge Studio 3D",
+    category: "WEB",
+    badge: "Projet phare · Simulateur 3D & Atelier TI (Live)",
+    description:
+      "Application web 3D complète dédiée aux techniciens informatiques : simulation interactive de montage PC (Three.js), vérification de compatibilité et POST/BIOS, devis client PDF avec calculateur de marge privé, diagnostic PC/réseau réel par scripts USB, Mini-CRM clients et PWA hors-ligne.",
+    highlights: [
+      "Scène 3D interactive (React Three Fiber) : 50+ composants réels, visserie & câblage animés, vue éclatée, flux d’air et 4 thèmes studio",
+      "Suite Atelier Pro : Mini-CRM clients, checklist qualité/livraison PDF 12 points, assistant d’upgrade PC par ROI et calculateur de rentabilité privé",
+      "Diagnostic PC physique Windows (.bat) & Linux (.sh) avec tests matériel/réseau + plugin d’installation PWA 100 % hors-ligne",
+    ],
+    technologies: [
+      "React 18",
+      "TypeScript",
+      "Three.js / R3F",
+      "Zustand",
+      "Tailwind CSS",
+      "Vite",
+      "PWA Hors-Ligne",
+    ],
+    links: [
+      {
+        label: "Lancer le Studio 3D ▶",
+        url: "/projets/pcforge-studio",
+        primary: true,
+        internal: true,
+      },
+      {
+        label: "Plein écran / PWA ↗",
+        url: "/apps/pcforge-studio/index.html",
+      },
+    ],
+  },
+  {
     name: "Québec Facture",
     category: "WEB",
     badge: "Projet phare · En ligne (Démo)",

@@ -25,6 +25,12 @@ export default function Navbar() {
             Projets
           </Link>
           <Link
+            href="/projets/pcforge-studio"
+            className="text-sky-300 hover:text-sky-200 transition font-semibold"
+          >
+            PCForge 3D
+          </Link>
+          <Link
             href="/jeux/samourai"
             className="text-amber-300 hover:text-amber-200 transition font-semibold"
           >

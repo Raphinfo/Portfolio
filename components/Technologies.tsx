@@ -9,6 +9,7 @@ const stacks = [
     items: [
       "HTML5 / CSS3 / JavaScript (AJAX)",
       "React, Next.js & TypeScript",
+      "Three.js / React Three Fiber (3D Web) & PWA",
       "Tailwind CSS",
       "PHP & MySQL",
       "API REST & intégration Stripe",
