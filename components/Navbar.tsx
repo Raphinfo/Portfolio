@@ -377,10 +377,8 @@ export default function Navbar() {
               </div>
 
               <p className="text-[11px] leading-relaxed text-[#9ba5b8]">
-                La photo est recadrée automatiquement en carré et enregistrée
-                localement sur votre navigateur. Pour la rendre visible à tous
-                les recruteurs sur Vercel, envoyez-la-moi aussi pour que je la
-                place dans <code className="text-[#e9c46a]">public/</code>.
+                Recadrage automatique en format carré (320×320) · aperçu
+                enregistré sur cet appareil.
               </p>
             </div>
           </div>
