@@ -1,126 +1,21 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-
-const PROFILE_PHOTO_KEY = "portfolio_profile_photo_v1";
-const PROFILE_PHOTO_EVENT = "portfolio-profile-photo-change";
-const DEFAULT_AVATAR = "/profile-avatar.svg";
-
-function subscribeProfilePhoto(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(PROFILE_PHOTO_EVENT, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(PROFILE_PHOTO_EVENT, callback);
-  };
-}
-
-function getClientProfilePhoto(): string {
-  try {
-    const saved = localStorage.getItem(PROFILE_PHOTO_KEY);
-    if (saved && saved.startsWith("data:image/")) return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return DEFAULT_AVATAR;
-}
-
-function getServerProfilePhoto(): string {
-  return DEFAULT_AVATAR;
-}
-
-/**
- * Center-crops & resizes any chosen image file to a crisp 320x320 JPEG data URL
- * so it stays fast and fits easily in localStorage.
- */
-function resizeImageToSquareDataUrl(file: File, size = 320): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("read failed"));
-    reader.onload = () => {
-      const img = new window.Image();
-      img.onerror = () => reject(new Error("image load failed"));
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return reject(new Error("canvas unavailable"));
-
-        const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-        resolve(canvas.toDataURL("image/jpeg", 0.88));
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
-  });
-}
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [photoModalOpen, setPhotoModalOpen] = useState(false);
-  const avatarSrc = useSyncExternalStore(
-    subscribeProfilePhoto,
-    getClientProfilePhoto,
-    getServerProfilePhoto
-  );
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
 
   useEffect(() => {
-    if (!photoModalOpen) return;
+    if (!profileModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPhotoModalOpen(false);
+      if (e.key === "Escape") setProfileModalOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [photoModalOpen]);
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-    try {
-      const dataUrl = await resizeImageToSquareDataUrl(file, 320);
-      try {
-        localStorage.setItem(PROFILE_PHOTO_KEY, dataUrl);
-      } catch {
-        // ignore quota error
-      }
-      window.dispatchEvent(new Event(PROFILE_PHOTO_EVENT));
-      setStatusMsg("Photo de profil mise à jour ✓");
-      window.setTimeout(() => setStatusMsg(null), 2600);
-    } catch {
-      setStatusMsg("Format d'image non reconnu.");
-    }
-  };
-
-  const handleResetPhoto = () => {
-    try {
-      localStorage.removeItem(PROFILE_PHOTO_KEY);
-    } catch {
-      // ignore
-    }
-    window.dispatchEvent(new Event(PROFILE_PHOTO_EVENT));
-    setStatusMsg("Avatar par défaut rétabli.");
-    window.setTimeout(() => setStatusMsg(null), 2200);
-  };
-
-  const handleDownloadCropped = () => {
-    if (!avatarSrc.startsWith("data:image/")) return;
-    const a = document.createElement("a");
-    a.href = avatarSrc;
-    a.download = "profile.jpg";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  };
-
-  const isCustomPhoto = avatarSrc !== DEFAULT_AVATAR;
+  }, [profileModalOpen]);
 
   return (
     <>
@@ -137,24 +32,23 @@ export default function Navbar() {
           className="max-w-6xl mx-auto flex justify-between items-center px-6 py-3.5 gap-4"
         >
           <div className="inline-flex items-center gap-3">
-            {/* Bouton Photo de Profil cliquable pour changer sa photo */}
+            {/* Photo de profil officielle cliquable (ouvre la fiche profil) */}
             <button
               type="button"
-              onClick={() => setPhotoModalOpen(true)}
-              title="Cliquer pour changer la photo de profil"
-              aria-label="Changer la photo de profil"
+              onClick={() => setProfileModalOpen(true)}
+              title="Voir le profil de Raphael Pougoum Deuken"
+              aria-label="Ouvrir la fiche profil de Raphael Pougoum Deuken"
               className="group relative inline-flex h-10 w-10 shrink-0 rounded-full p-[2px] bg-gradient-to-br from-[#f2d27d] via-[#e9c46a] to-[#2ec4b6] shadow-lg shadow-[#e9c46a]/20 transition-transform hover:scale-105 cursor-pointer"
             >
               <span className="relative h-full w-full overflow-hidden rounded-full bg-[#141925]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={avatarSrc}
-                  alt="Photo de profil — Raphael Pougoum Deuken"
-                  className="h-full w-full object-cover"
+                <Image
+                  src="/profile.jpg"
+                  alt="Raphael Pougoum Deuken"
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-cover object-top"
+                  priority
                 />
-                <span className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-[11px] text-[#f6f1e3]">
-                  📷
-                </span>
               </span>
               <span
                 title="Disponible pour un stage ou poste junior"
@@ -291,32 +185,27 @@ export default function Navbar() {
         )}
       </header>
 
-      {/* Modale de changement de photo de profil */}
-      {photoModalOpen && (
+      {/* Modale Portrait / Fiche Profil Recruteur */}
+      {profileModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Photo de profil"
-          onClick={() => setPhotoModalOpen(false)}
+          aria-label="Profil de Raphael Pougoum Deuken"
+          onClick={() => setProfileModalOpen(false)}
           className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md rounded-2xl border border-[#e9c46a]/45 bg-[#141925] overflow-hidden shadow-2xl"
           >
-            <div className="h-[3px] bg-[#e9c46a]" />
-            <div className="px-5 py-4 border-b border-[#e9c46a]/15 flex items-center justify-between">
-              <div>
-                <h2 className="font-display text-base font-bold text-[#f6f1e3]">
-                  Photo de profil
-                </h2>
-                <p className="text-xs text-[#9ba5b8]">
-                  Raphael Pougoum Deuken
-                </p>
-              </div>
+            <div className="h-[3px] bg-gradient-to-r from-[#2ec4b6] via-[#e9c46a] to-[#e14d72]" />
+            <div className="px-5 py-3.5 border-b border-[#e9c46a]/15 flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#e9c46a]">
+                Profil · Québec
+              </span>
               <button
                 type="button"
-                onClick={() => setPhotoModalOpen(false)}
+                onClick={() => setProfileModalOpen(false)}
                 className="btn-secondary rounded-lg px-2.5 py-1 text-xs cursor-pointer"
               >
                 Fermer ✕
@@ -324,62 +213,47 @@ export default function Navbar() {
             </div>
 
             <div className="p-6 flex flex-col items-center text-center space-y-4">
-              {/* Aperçu agrandi circulaire */}
-              <div className="h-32 w-32 rounded-full p-[3px] bg-gradient-to-br from-[#f2d27d] via-[#e9c46a] to-[#2ec4b6] shadow-xl shadow-[#e9c46a]/20">
+              <div className="h-36 w-36 rounded-full p-[3px] bg-gradient-to-br from-[#f2d27d] via-[#e9c46a] to-[#2ec4b6] shadow-xl shadow-[#e9c46a]/20">
                 <div className="h-full w-full overflow-hidden rounded-full bg-[#0c1018]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={avatarSrc}
-                    alt="Aperçu photo de profil"
-                    className="h-full w-full object-cover"
+                  <Image
+                    src="/profile.jpg"
+                    alt="Raphael Pougoum Deuken"
+                    width={256}
+                    height={256}
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
               </div>
 
-              {statusMsg && (
-                <p className="text-xs font-mono text-[#34d399]">{statusMsg}</p>
-              )}
-
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-
-              <div className="flex flex-wrap justify-center gap-2.5 w-full">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="btn-primary rounded-lg px-4 py-2.5 text-sm cursor-pointer"
-                >
-                  ▸ Choisir une photo (JPG / PNG)
-                </button>
-                {isCustomPhoto && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleDownloadCropped}
-                      className="btn-secondary rounded-lg px-3.5 py-2.5 text-xs cursor-pointer"
-                    >
-                      Télécharger recadrée
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleResetPhoto}
-                      className="btn-secondary rounded-lg px-3.5 py-2.5 text-xs text-[#f388a3] border-[#e14d72]/40 hover:border-[#e14d72] cursor-pointer"
-                    >
-                      Réinitialiser
-                    </button>
-                  </>
-                )}
+              <div>
+                <h2 className="font-display text-xl font-bold text-[#f6f1e3]">
+                  Raphael Pougoum Deuken
+                </h2>
+                <p className="text-xs font-semibold text-[#e9c46a] mt-1">
+                  Techniques de l&apos;informatique · Cégep de Matane
+                </p>
+                <p className="text-xs text-[#b5bfd1] mt-2 leading-relaxed max-w-xs mx-auto">
+                  Développeur Web / 3D &amp; Jeux Junior · Soutien TI &amp;
+                  Technicien Réseau certifié Cisco CCNA (SRWE &amp; ENSA).
+                </p>
               </div>
 
-              <p className="text-[11px] leading-relaxed text-[#9ba5b8]">
-                Recadrage automatique en format carré (320×320) · aperçu
-                enregistré sur cet appareil.
-              </p>
+              <div className="flex flex-wrap justify-center gap-2.5 pt-2 w-full">
+                <a
+                  href="mailto:pougoumraphael@gmail.com"
+                  className="btn-primary rounded-lg px-4 py-2 text-xs"
+                >
+                  ▸ Me contacter par courriel
+                </a>
+                <a
+                  href="https://github.com/Raphinfo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary rounded-lg px-4 py-2 text-xs"
+                >
+                  GitHub (@Raphinfo) ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
