@@ -22,6 +22,15 @@ export default function Navbar() {
       >
         <Link
           href="/"
+          onClick={(e) => {
+            setMenuOpen(false);
+            if (typeof window !== "undefined" && window.location.pathname === "/") {
+              e.preventDefault();
+              window.history.replaceState(null, "", "/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          title="Retour à l'accueil (haut de page)"
           className="group inline-flex items-center gap-3 text-base font-bold tracking-tight text-[#f6f1e3]"
         >
           {/* Emplacement Photo de Profil circulaire avec anneau Or Champagne + statut en ligne */}
