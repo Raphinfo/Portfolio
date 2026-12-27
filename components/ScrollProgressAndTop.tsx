@@ -25,7 +25,7 @@ export default function ScrollProgressAndTop() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.75)]"
+        className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#2ec4b6] via-[#e9c46a] to-[#e14d72] shadow-[0_0_12px_rgba(233,196,106,0.7)]"
       />
 
       {/* Floating back-to-top button */}
@@ -35,7 +35,7 @@ export default function ScrollProgressAndTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Revenir en haut de la page"
           title="Haut de page"
-          className="fixed bottom-5 right-5 z-40 h-11 w-11 rounded-2xl btn-secondary flex items-center justify-center text-cyan-300 shadow-xl shadow-black/50 cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 h-11 w-11 rounded-xl btn-secondary flex items-center justify-center text-[#e9c46a] shadow-xl shadow-black/50 cursor-pointer"
         >
           ↑
         </button>

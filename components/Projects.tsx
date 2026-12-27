@@ -21,16 +21,16 @@ const CATEGORY_ACCENTS: Record<
   { bar: string; badge: string }
 > = {
   WEB: {
-    bar: "from-cyan-400 via-sky-400 to-indigo-400",
-    badge: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
+    bar: "bg-[#2ec4b6]",
+    badge: "border-[#2ec4b6]/45 bg-[#2ec4b6]/10 text-[#5ce1d4]",
   },
   AI: {
-    bar: "from-violet-400 via-fuchsia-400 to-pink-400",
-    badge: "border-violet-400/30 bg-violet-400/10 text-violet-200",
+    bar: "bg-[#e14d72]",
+    badge: "border-[#e14d72]/45 bg-[#e14d72]/10 text-[#f388a3]",
   },
   SYSTEMS: {
-    bar: "from-emerald-400 via-teal-400 to-cyan-400",
-    badge: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+    bar: "bg-[#e9c46a]",
+    badge: "border-[#e9c46a]/45 bg-[#e9c46a]/10 text-[#e9c46a]",
   },
 };
 
@@ -57,7 +57,7 @@ const PROJECTS: Project[] = [
     ],
     links: [
       {
-        label: "Lancer le Studio 3D ▶",
+        label: "▸ Lancer le Studio 3D",
         url: "/projets/ordibench-studio",
         primary: true,
         internal: true,
@@ -90,7 +90,7 @@ const PROJECTS: Project[] = [
     ],
     links: [
       {
-        label: "Démo en ligne ↗",
+        label: "▸ Démo en ligne ↗",
         url: "https://quebecfacture.com",
         primary: true,
       },
@@ -121,7 +121,7 @@ const PROJECTS: Project[] = [
     ],
     links: [
       {
-        label: "Jouer dans le navigateur ▶",
+        label: "▸ Jouer dans le navigateur",
         url: "/jeux/samourai",
         primary: true,
         internal: true,
@@ -162,7 +162,7 @@ const PROJECTS: Project[] = [
     technologies: ["Linux", "VPS", "OpenCanary", "Sécurité", "Bash"],
     links: [
       {
-        label: "Code GitHub",
+        label: "▸ Code GitHub",
         url: "https://github.com/Raphinfo/Projet-Securite-TP1-Rapahel-2026",
         primary: true,
       },
@@ -181,7 +181,7 @@ const PROJECTS: Project[] = [
     technologies: ["PHP", "MySQL", "Docker", "JavaScript", "i18n"],
     links: [
       {
-        label: "Démo en ligne ↗",
+        label: "▸ Démo en ligne ↗",
         url: "https://demo.electrahub.lol/fr/",
         primary: true,
       },
@@ -200,7 +200,7 @@ const PROJECTS: Project[] = [
     technologies: ["PHP", "JavaScript", "AJAX", "CSS3", "MySQL"],
     links: [
       {
-        label: "Démo en ligne ↗",
+        label: "▸ Démo en ligne ↗",
         url: "https://lab.rpd-labs.com/sport/",
         primary: true,
       },
@@ -219,7 +219,7 @@ const PROJECTS: Project[] = [
     technologies: ["React Native", "Expo", "Expo Router", "TypeScript", "AsyncStorage"],
     links: [
       {
-        label: "Ouvrir l'app (Démo) ▶",
+        label: "▸ Ouvrir l'app (Démo)",
         url: "/projets/hub-etudiant-ti",
         primary: true,
         internal: true,
@@ -249,17 +249,15 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="px-6 py-20 border-t border-white/[0.06]"
+      className="px-6 py-20 border-t border-[#e9c46a]/15"
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-cyan-300">
-            RÉALISATIONS
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          <span className="section-pill">02 · RÉALISATIONS</span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#f6f1e3] mt-4">
             Projets sélectionnés
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+          <p className="text-[#9ba5b8] max-w-2xl mx-auto mt-3 text-sm sm:text-base">
             Applications interactives déployées en ligne : simulateur PC 3D,
             SaaS de facturation, jeu Unity WebGL, IA temps réel et sécurité
             Linux.
@@ -271,16 +269,16 @@ export default function Projects() {
           role="group"
           aria-label="Filtrer les projets"
         >
-          <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-white/[0.08] bg-slate-950/70 p-1.5 backdrop-blur-md">
+          <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-xl border border-[#e9c46a]/30 bg-[#141925] p-1.5">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                   filter === f.id
                     ? "btn-primary"
-                    : "text-slate-300 hover:text-white hover:bg-white/[0.05]"
+                    : "text-[#c9d1e0] hover:text-[#f6f1e3] hover:bg-white/[0.04]"
                 }`}
               >
                 {f.label}
@@ -297,31 +295,29 @@ export default function Projects() {
                 key={project.name}
                 as="article"
                 layout
-                className="relative flex flex-col justify-between rounded-2xl p-6 overflow-hidden"
+                className="relative flex flex-col justify-between rounded-xl p-6 overflow-hidden"
               >
-                <div
-                  className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent.bar}`}
-                />
+                <div className={`absolute inset-x-0 top-0 h-[3px] ${accent.bar}`} />
 
                 <div>
                   <span
-                    className={`inline-block rounded-full border px-3 py-1 text-[11px] font-semibold mb-3.5 ${accent.badge}`}
+                    className={`inline-block rounded-md border px-3 py-1 text-[11px] font-mono font-semibold mb-3.5 ${accent.badge}`}
                   >
                     {project.badge}
                   </span>
 
-                  <h3 className="font-display text-2xl font-bold text-white mb-3">
+                  <h3 className="font-display text-2xl font-bold text-[#f6f1e3] mb-3">
                     {project.name}
                   </h3>
 
-                  <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                  <p className="text-[#d6dbe6] text-sm leading-relaxed mb-4">
                     {project.description}
                   </p>
 
-                  <ul className="space-y-1.5 text-xs text-slate-400 mb-5">
+                  <ul className="space-y-1.5 text-xs text-[#b5bfd1] mb-5">
                     {project.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="text-emerald-400 font-bold">✓</span>
+                        <span className="text-[#e9c46a] font-bold">▸</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -331,7 +327,7 @@ export default function Projects() {
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-white/[0.08] bg-slate-950/65 px-2.5 py-1 text-[11px] font-mono text-slate-300"
+                        className="rounded-md border border-[#e9c46a]/20 bg-[#0c1018]/80 px-2.5 py-1 text-[11px] font-mono text-[#d6dbe6]"
                       >
                         {tech}
                       </span>
@@ -339,14 +335,14 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="flex gap-3 flex-wrap pt-4 border-t border-white/[0.08]">
+                <div className="flex gap-3 flex-wrap pt-4 border-t border-[#e9c46a]/15">
                   {project.links.length > 0 ? (
                     project.links.map((link) =>
                       link.internal ? (
                         <Link
                           key={link.label}
                           href={link.url}
-                          className={`inline-flex items-center rounded-xl px-4 py-2 text-sm transition ${
+                          className={`inline-flex items-center rounded-lg px-4 py-2 text-sm transition ${
                             link.primary ? "btn-primary" : "btn-secondary"
                           }`}
                         >
@@ -358,7 +354,7 @@ export default function Projects() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center rounded-xl px-4 py-2 text-sm transition ${
+                          className={`inline-flex items-center rounded-lg px-4 py-2 text-sm transition ${
                             link.primary ? "btn-primary" : "btn-secondary"
                           }`}
                         >
@@ -367,7 +363,7 @@ export default function Projects() {
                       )
                     )
                   ) : (
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#9ba5b8]">
                       Projet académique privé — démonstration et code
                       disponibles en entrevue.
                     </span>

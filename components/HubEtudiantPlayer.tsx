@@ -23,11 +23,11 @@ export default function HubEtudiantPlayer() {
           <div>
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 hover:text-cyan-200 transition mb-2"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#e9c46a] hover:text-[#f6f1e3] transition mb-2"
             >
               ← Retour au portfolio
             </Link>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f6f1e3] tracking-tight">
               Hub Étudiant TI — Démo Mobile Interactive
             </h1>
             <p className="text-sm text-slate-400 mt-1">
@@ -96,7 +96,7 @@ export default function HubEtudiantPlayer() {
                       onClick={() => setActivePath(route.path)}
                       className={`rounded-xl py-1.5 px-1 text-[10px] font-semibold transition flex flex-col items-center gap-0.5 cursor-pointer ${
                         active
-                          ? "bg-cyan-400/20 text-cyan-200 border border-cyan-400/40"
+                          ? "bg-[#e9c46a]/20 text-[#e9c46a] border border-[#e9c46a]/55"
                           : "text-slate-400 hover:text-white hover:bg-white/[0.05] border border-transparent"
                       }`}
                     >
@@ -116,9 +116,9 @@ export default function HubEtudiantPlayer() {
 
           {/* Fiches Fonctionnalités & Architecture */}
           <div className="lg:col-span-7 space-y-6">
-            <section className="glass-card rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400" />
-              <h2 className="font-display text-xl font-bold text-white mb-4">
+            <section className="glass-card rounded-xl p-6 relative overflow-hidden">
+              <div className="absolute inset-x-0 top-0 h-[3px] bg-[#e9c46a]" />
+              <h2 className="font-display text-xl font-bold text-[#e9c46a] mb-4">
                 Fonctionnalités de l&apos;application
               </h2>
               <ul className="space-y-3 text-sm text-slate-300">

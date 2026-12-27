@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="fr-CA"
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#05070e] text-slate-100 selection:bg-cyan-400/25 selection:text-cyan-200">
+      <body className="min-h-full flex flex-col bg-[#0c1018] text-[#e6e9f0] selection:bg-[#e9c46a]/30 selection:text-[#f6f1e3]">
         {children}
       </body>
     </html>

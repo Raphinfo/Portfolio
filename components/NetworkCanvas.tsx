@@ -88,8 +88,8 @@ export default function NetworkCanvas() {
           const dy = n.y - m.y;
           const dist = Math.hypot(dx, dy);
           if (dist < maxLinkDist) {
-            const alpha = (1 - dist / maxLinkDist) * 0.22;
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+            const alpha = (1 - dist / maxLinkDist) * 0.2;
+            ctx.strokeStyle = `rgba(233, 196, 106, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -104,8 +104,8 @@ export default function NetworkCanvas() {
           const pdy = n.y - pointer.y;
           const pdist = Math.hypot(pdx, pdy);
           if (pdist < 170) {
-            const alpha = (1 - pdist / 170) * 0.35;
-            ctx.strokeStyle = `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+            const alpha = (1 - pdist / 170) * 0.34;
+            ctx.strokeStyle = `rgba(46, 196, 182, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1.05;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -114,7 +114,7 @@ export default function NetworkCanvas() {
           }
         }
 
-        ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+        ctx.fillStyle = i % 3 === 0 ? "rgba(46, 196, 182, 0.6)" : "rgba(233, 196, 106, 0.58)";
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();

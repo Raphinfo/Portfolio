@@ -32,11 +32,11 @@ export default function OrdiBenchPlayer() {
           <div>
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-300 hover:text-cyan-200 transition mb-2"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#e9c46a] hover:text-[#f6f1e3] transition mb-2"
             >
               ← Retour au portfolio
             </Link>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f6f1e3] tracking-tight">
               OrdiBench Studio — Simulateur 3D &amp; Atelier Technicien PC
             </h1>
             <p className="text-sm text-slate-400 mt-1">
@@ -57,7 +57,7 @@ export default function OrdiBenchPlayer() {
               href="/apps/ordibench-studio/index.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary rounded-xl border-cyan-400/40 px-4 py-2 text-sm text-cyan-200"
+              className="btn-secondary rounded-lg border-[#2ec4b6]/45 px-4 py-2 text-sm text-[#5ce1d4]"
             >
               Plein onglet / Installer PWA ↗
             </a>
@@ -95,8 +95,9 @@ export default function OrdiBenchPlayer() {
 
         {/* Fiches Fonctionnalités & Architecture */}
         <div className="grid md:grid-cols-2 gap-6 mt-8">
-          <section className="glass-card rounded-2xl p-6">
-            <h2 className="font-display text-lg font-bold text-cyan-300 mb-4">
+          <section className="glass-card rounded-xl p-6 relative overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-[3px] bg-[#2ec4b6]" />
+            <h2 className="font-display text-lg font-bold text-[#e9c46a] mb-4">
               Modules Technicien &amp; Simulation 3D
             </h2>
             <ul className="space-y-2 text-sm text-slate-300">
@@ -136,9 +137,10 @@ export default function OrdiBenchPlayer() {
             </ul>
           </section>
 
-          <section className="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <section className="glass-card rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-[3px] bg-[#e9c46a]" />
             <div>
-              <h2 className="font-display text-lg font-bold text-emerald-300 mb-4">
+              <h2 className="font-display text-lg font-bold text-[#e9c46a] mb-4">
                 Suite Atelier Pro &amp; Architecture
               </h2>
               <ul className="space-y-2 text-sm text-slate-300">
