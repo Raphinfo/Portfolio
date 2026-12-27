@@ -12,9 +12,28 @@ const ROLES = [
 ];
 
 const STATS = [
-  { value: "8", label: "Projets déployés", color: "text-[#2ec4b6]" },
-  { value: "3", label: "Démos live intégrées", color: "text-[#e9c46a]" },
-  { value: "2", label: "Certificats Cisco CCNA", color: "text-[#e14d72]" },
+  {
+    value: "8",
+    label: "Projets déployés",
+    href: "#projects",
+    color: "text-[#e9c46a]",
+    dot: "bg-[#e9c46a]",
+  },
+  {
+    value: "3",
+    label: "Démos live intégrées",
+    href: "#projects",
+    color: "text-[#34d399]",
+    dot: "bg-[#34d399]",
+    pulse: true,
+  },
+  {
+    value: "2",
+    label: "Certificats Cisco CCNA",
+    href: "#certifications",
+    color: "text-[#2ec4b6]",
+    dot: "bg-[#2ec4b6]",
+  },
 ];
 
 export default function Hero() {
@@ -109,17 +128,35 @@ export default function Hero() {
           </a>
         </div>
 
-        {/* Compact key metrics bar */}
-        <div className="inline-flex flex-wrap justify-center items-center gap-6 sm:gap-10 rounded-xl border border-[#e9c46a]/25 bg-[#141925]/90 px-7 py-3.5 mb-12 shadow-lg shadow-black/40">
+        {/* Compact key metrics bar (semantically color-coded & clickable) */}
+        <div className="inline-flex flex-wrap justify-center items-center gap-4 sm:gap-8 rounded-xl border border-[#e9c46a]/25 bg-[#141925]/90 px-6 py-3.5 mb-12 shadow-lg shadow-black/40">
           {STATS.map((s) => (
-            <div key={s.label} className="text-center">
-              <div className={`font-display text-2xl font-bold ${s.color}`}>
-                {s.value}
+            <a
+              key={s.label}
+              href={s.href}
+              className="group text-center px-2.5 py-1 rounded-lg hover:bg-white/[0.04] transition"
+            >
+              <div className="inline-flex items-center justify-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  {s.pulse && (
+                    <span
+                      className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${s.dot}`}
+                    />
+                  )}
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${s.dot}`}
+                  />
+                </span>
+                <span
+                  className={`font-display text-2xl font-bold ${s.color} group-hover:brightness-110 transition`}
+                >
+                  {s.value}
+                </span>
               </div>
-              <div className="text-[11px] font-mono text-[#9ba5b8]">
+              <div className="text-[11px] font-mono text-[#9ba5b8] group-hover:text-[#f6f1e3] transition">
                 {s.label}
               </div>
-            </div>
+            </a>
           ))}
         </div>
 
