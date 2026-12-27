@@ -30,7 +30,7 @@ const stacks = [
     title: "Soutien TI & Systèmes",
     accent: "border-amber-500/30",
     items: [
-      "Windows Server, Active Directory & Cisco",
+      "Windows Server, Active Directory & Cisco CCNA",
       "Administration Linux (Ubuntu) & VPS",
       "Docker, VMware & virtualisation",
       "Pare-feu, journaux & OpenCanary",

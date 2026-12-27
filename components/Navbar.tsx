@@ -24,6 +24,9 @@ export default function Navbar() {
           <Link href="/#projects" className="hover:text-white transition">
             Projets
           </Link>
+          <Link href="/#certifications" className="hover:text-white transition">
+            Certifications
+          </Link>
           <Link
             href="/projets/pcforge-studio"
             className="text-sky-300 hover:text-sky-200 transition font-semibold"
