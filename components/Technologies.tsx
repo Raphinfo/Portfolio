@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import SpotlightCard from "@/components/SpotlightCard";
 
 const stacks = [
   {
@@ -79,10 +79,9 @@ export default function Technologies() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {stacks.map((group) => (
-            <motion.div
+            <SpotlightCard
               key={group.title}
-              whileHover={{ y: -4 }}
-              className="glass-card rounded-2xl p-6 relative overflow-hidden"
+              className="rounded-2xl p-6 relative overflow-hidden"
             >
               <div
                 className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${group.topBar}`}
@@ -103,7 +102,7 @@ export default function Technologies() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

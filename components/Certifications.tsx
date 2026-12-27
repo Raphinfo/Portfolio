@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import SpotlightCard from "@/components/SpotlightCard";
 
 type Certification = {
   id: string;
@@ -90,10 +90,10 @@ export default function Certifications() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {CERTIFICATIONS.map((cert) => (
-            <motion.article
+            <SpotlightCard
               key={cert.id}
-              whileHover={{ y: -4 }}
-              className="glass-card relative flex flex-col justify-between rounded-2xl overflow-hidden"
+              as="article"
+              className="relative flex flex-col justify-between rounded-2xl overflow-hidden"
             >
               <div className="absolute inset-x-0 top-0 z-10 h-[2px] bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400" />
 
@@ -170,7 +170,7 @@ export default function Certifications() {
                   Télécharger
                 </a>
               </div>
-            </motion.article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

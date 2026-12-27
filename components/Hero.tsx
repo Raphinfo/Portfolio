@@ -1,11 +1,37 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import NetworkCanvas from "@/components/NetworkCanvas";
+
+const ROLES = [
+  "Développeur Web & 3D Interactive (React / Three.js)",
+  "Technicien Réseau & Systèmes · Certifié Cisco CCNA",
+  "Développeur Jeux Unity (C#) & IA Temps Réel",
+];
+
+const STATS = [
+  { value: "8", label: "Projets déployés" },
+  { value: "3", label: "Démos live intégrées" },
+  { value: "2", label: "Certificats Cisco CCNA" },
+];
 
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section className="relative overflow-hidden bg-grid-pattern px-6 pt-24 pb-20 md:pt-32 md:pb-28">
+      {/* Interactive lightweight network-topology canvas (auto-pauses off-screen) */}
+      <NetworkCanvas />
+
       {/* Ambient Aurora Glows */}
       <div
         aria-hidden="true"
@@ -17,10 +43,10 @@ export default function Hero() {
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative max-w-4xl mx-auto text-center"
+        transition={{ duration: 0.45 }}
+        className="relative z-10 max-w-4xl mx-auto text-center"
       >
         <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-emerald-200 mb-7 backdrop-blur-md">
           <span className="relative flex h-2 w-2">
@@ -30,25 +56,34 @@ export default function Hero() {
           Disponible pour un stage ou poste junior · Québec
         </span>
 
-        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-gradient-hero mb-5 leading-[1.08]">
+        <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-gradient-hero mb-4 leading-[1.08]">
           Raphael Pougoum Deuken
         </h1>
 
-        <h2 className="text-base sm:text-xl font-medium text-slate-200/90 mb-6">
-          Développeur Web, 3D &amp; Jeux Junior{" "}
-          <span className="text-cyan-400 mx-1.5">·</span> Soutien TI &amp;
-          Technicien Réseau{" "}
-          <span className="text-cyan-400 mx-1.5">·</span> Certifié Cisco CCNA
-        </h2>
+        {/* Smooth rotating role subtitle (instant first paint, zero blocking) */}
+        <div className="min-h-[32px] flex items-center justify-center mb-6">
+          <AnimatePresence mode="wait">
+            <motion.h2
+              key={ROLES[roleIndex]}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28 }}
+              className="text-base sm:text-xl font-medium text-cyan-200/95"
+            >
+              {ROLES[roleIndex]}
+            </motion.h2>
+          </AnimatePresence>
+        </div>
 
-        <p className="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base leading-relaxed mb-10">
+        <p className="max-w-2xl mx-auto text-slate-300/90 text-sm sm:text-base leading-relaxed mb-9">
           Étudiant de 3ᵉ année en Techniques de l’informatique au Cégep de
           Matane. Je conçois des produits concrets de bout en bout : simulateur
           PC 3D &amp; outils métiers, SaaS de facturation québécois, jeux 2D
           Unity/IA et infrastructures Linux &amp; Cisco.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3.5 mb-16">
+        <div className="flex flex-wrap justify-center gap-3.5 mb-12">
           <a
             href="#projects"
             className="btn-primary rounded-xl px-6 py-3 text-sm inline-flex items-center gap-2"
@@ -75,6 +110,20 @@ export default function Hero() {
           >
             Me contacter
           </a>
+        </div>
+
+        {/* Compact key metrics bar */}
+        <div className="inline-flex flex-wrap justify-center items-center gap-6 sm:gap-10 rounded-2xl border border-white/[0.08] bg-slate-950/60 px-6 py-3.5 backdrop-blur-md mb-12">
+          {STATS.map((s) => (
+            <div key={s.label} className="text-center">
+              <div className="font-display text-2xl font-bold text-white">
+                {s.value}
+              </div>
+              <div className="text-[11px] font-mono text-slate-400">
+                {s.label}
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">

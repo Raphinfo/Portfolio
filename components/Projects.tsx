@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import SpotlightCard from "@/components/SpotlightCard";
 
 type Category = "ALL" | "WEB" | "AI" | "SYSTEMS";
 
@@ -293,11 +293,11 @@ export default function Projects() {
           {visible.map((project) => {
             const accent = CATEGORY_ACCENTS[project.category];
             return (
-              <motion.article
+              <SpotlightCard
                 key={project.name}
+                as="article"
                 layout
-                whileHover={{ y: -4 }}
-                className="glass-card relative flex flex-col justify-between rounded-2xl p-6 overflow-hidden"
+                className="relative flex flex-col justify-between rounded-2xl p-6 overflow-hidden"
               >
                 <div
                   className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent.bar}`}
@@ -373,7 +373,7 @@ export default function Projects() {
                     </span>
                   )}
                 </div>
-              </motion.article>
+              </SpotlightCard>
             );
           })}
         </div>

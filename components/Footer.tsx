@@ -1,4 +1,23 @@
+"use client";
+
+import { useState } from "react";
+
+const EMAIL = "pougoumraphael@gmail.com";
+
 export default function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback: open mailto if clipboard is blocked
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <footer
       id="contact"
@@ -10,7 +29,7 @@ export default function Footer() {
       />
 
       <div className="relative max-w-4xl mx-auto">
-        <div className="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <div className="glass-card spotlight-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400" />
 
           <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-cyan-300">
@@ -25,13 +44,20 @@ export default function Footer() {
             de jeux, soutien TI ou technicien réseau.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3.5">
             <a
-              href="mailto:pougoumraphael@gmail.com"
+              href={`mailto:${EMAIL}`}
               className="btn-primary rounded-xl px-6 py-3 text-sm"
             >
-              pougoumraphael@gmail.com
+              {EMAIL}
             </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="btn-secondary rounded-xl px-5 py-3 text-sm cursor-pointer"
+            >
+              {copied ? "Courriel copié ✓" : "Copier le courriel"}
+            </button>
             <a
               href="https://github.com/Raphinfo"
               target="_blank"
