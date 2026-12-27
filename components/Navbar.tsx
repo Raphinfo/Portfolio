@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -23,8 +24,22 @@ export default function Navbar() {
           href="/"
           className="group inline-flex items-center gap-3 text-base font-bold tracking-tight text-[#f6f1e3]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#f2d27d] via-[#e9c46a] to-[#d6a844] text-xs font-extrabold text-[#0c1018] shadow-lg shadow-[#e9c46a]/20 transition-transform group-hover:scale-105">
-            RD
+          {/* Emplacement Photo de Profil circulaire avec anneau Or Champagne + statut en ligne */}
+          <span className="relative inline-flex h-10 w-10 shrink-0 rounded-full p-[2px] bg-gradient-to-br from-[#f2d27d] via-[#e9c46a] to-[#2ec4b6] shadow-lg shadow-[#e9c46a]/20 transition-transform group-hover:scale-105">
+            <span className="relative h-full w-full overflow-hidden rounded-full bg-[#141925]">
+              <Image
+                src="/profile-avatar.svg"
+                alt="Photo de profil — Raphael Pougoum Deuken"
+                width={40}
+                height={40}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </span>
+            <span
+              title="Disponible pour un stage ou poste junior"
+              className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0c1018] bg-[#34d399]"
+            />
           </span>
           <div className="leading-tight">
             <span className="font-display block text-[#f6f1e3]">Raphael Deuken</span>
